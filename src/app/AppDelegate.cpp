@@ -17,7 +17,7 @@ bool AppDelegate::applicationDidFinishLaunching()
 
     if (view == nullptr) {
         view = GLViewImpl::createWithRect(
-            "Programming Paradigms - Environment Check",
+            "Timed Restaurant - Environment Check",
             Rect(0.0F, 0.0F, 960.0F, 540.0F));
         director->setOpenGLView(view);
     }

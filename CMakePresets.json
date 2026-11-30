@@ -13,7 +13,8 @@
       "architecture": "Win32",
       "binaryDir": "${sourceDir}/build/vs2026-win32",
       "cacheVariables": {
-        "BUILD_TESTING": "ON"
+        "BUILD_TESTING": "ON",
+        "RESTAURANT_ENABLE_NETWORKING": "OFF"
       }
     },
     {
@@ -23,7 +24,8 @@
       "architecture": "Win32",
       "binaryDir": "${sourceDir}/build/vs2022-win32",
       "cacheVariables": {
-        "BUILD_TESTING": "ON"
+        "BUILD_TESTING": "ON",
+        "RESTAURANT_ENABLE_NETWORKING": "OFF"
       }
     }
   ],

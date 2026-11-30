@@ -28,7 +28,7 @@ bool SmokeScene::init()
     addChild(title);
 
     auto* ready = Label::createWithSystemFont(
-        "Cocos2d-x 4.0 / MSVC / CMake: READY", "Arial", 25);
+        "Timed Restaurant environment: READY", "Arial", 25);
     ready->setTextColor(Color4B(110, 230, 140, 255));
     ready->setPosition(center + Vec2(0.0F, 25.0F));
     addChild(ready);

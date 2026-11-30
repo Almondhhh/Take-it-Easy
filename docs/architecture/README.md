@@ -7,7 +7,10 @@ rules:
 - `src/app`: application lifecycle and scene startup.
 - `src/presentation`: Cocos2d-x scenes, UI, animation, and input adapters.
 - `src/platform`: platform entry points and platform-specific adapters.
-- `src/gameplay`: add after the team confirms the selected course project.
-- `src/network`: add only if the four-person LAN project is selected.
+- `src/gameplay`: restaurant-specific orders, recipes, stations, levels, and
+  scoring orchestration.
+- `src/network`: optional transport and synchronization adapters; disabled by
+  default and never the owner of gameplay rules.
 
 Keep logic in `src/core` whenever it can be tested without opening a window.
+The single-player game must remain complete when networking is disabled.

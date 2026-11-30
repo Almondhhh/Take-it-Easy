@@ -1,7 +1,8 @@
-# Programming Paradigms Final Project
+# Timed Restaurant
 
-Reusable C++17 and Cocos2d-x 4.0 project baseline for the course final
-project. It intentionally contains only an environment-check scene and no
+C++17 and Cocos2d-x 4.0 baseline for the Programming Paradigms course project.
+The selected topic is **Timed Restaurant**, inspired by cooperative kitchen
+games. The repository currently contains an environment-check scene and no
 gameplay implementation.
 
 ## Locked environment
@@ -43,7 +44,7 @@ cmake --build --preset vs2026-debug --parallel
 ctest --preset vs2026-debug
 ```
 
-Open `build/vs2026-win32/ProgrammingParadigmsGame.slnx`. Select `ParadigmsGame` as
+Open `build/vs2026-win32/TimedRestaurant.slnx`. Select `TimedRestaurant` as
 the startup project, set breakpoints, and press F5.
 
 Alternatively, the wrapper locates Visual Studio's private CMake without
@@ -87,7 +88,7 @@ the status label changes to confirm that Cocos2d-x input dispatch works.
   `docs/<topic>`.
 - Each teammate must configure their own Git user name and email.
 - Commit examples: `feat(order): add independent timer`,
-  `test(combat): reject inactive-player action`.
+  `test(recipe): cover burned ingredient transition`.
 - Merge only after the relevant Debug build and tests pass.
 - Do not commit `build/`, `.vs/`, `dist/`, logs, or downloaded archives.
 - Do not edit files under `external/cocos2d-x` as part of normal gameplay work.
@@ -95,9 +96,19 @@ the status label changes to confirm that Cocos2d-x input dispatch works.
 Large original audio or art files may use Git LFS. Small runtime PNG files do
 not need LFS by default.
 
-## Project selection
+## Project scope
 
-When the team selects a topic, add its rules under `src/gameplay`. For the
-four-person LAN card project, also create `src/network` and keep authoritative
-turn/effect rules in `src/core` so they can be tested without graphics or a
-network connection.
+The single-player restaurant loop is the required baseline. Gameplay rules go
+under `src/gameplay`, while reusable state machines and data models stay in
+`src/core` so they can be tested without graphics.
+
+Optional LAN cooperation is deliberately disabled:
+
+```powershell
+cmake --preset vs2026 -DRESTAURANT_ENABLE_NETWORKING=ON
+```
+
+This switch reserves a compile-time boundary only. It does not yet add a
+network library or claim that multiplayer works. If the team later chooses
+the bonus feature, network transport belongs under `src/network`; game rules
+must remain independent from sockets and serialization.

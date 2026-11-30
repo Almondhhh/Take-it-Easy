@@ -28,19 +28,22 @@ Date: 2026-11-30 (Asia/Shanghai)
    build wrapper, packaging script, Git rules, and collaboration docs.
 6. Did not modify system PATH, uninstall Python, create a remote repository,
    or install optional VS Code extensions.
+7. Selected Timed Restaurant as the project scope, added team formatting and
+   warning rules, and reserved a default-off networking boundary.
 
 ## Validation results
 
 - CMake configure with Visual Studio 18 2026 / Win32: passed.
-- Cocos2d-x engine compile with MSVC 19.51: passed after compatibility patch.
+- Cocos2d-x engine compile with MSVC 19.51: passed with the project-local
+  compatibility definitions.
 - Project Debug build: passed.
 - Project Release build: passed.
 - Debug CTest `core.environment_info`: passed.
 - Graphical window creation: passed.
 - Cocos keyboard callback after synthetic W key: passed.
 - Release delivery directory with EXE and runtime DLLs: created.
-- Release CTest executable: built, but execution was blocked and the file was
-  removed by the managed execution environment. The same test passed in
+- Release CTest executable: built, but execution was blocked by the managed
+  execution environment (`operation not permitted`). The same test passed in
   Debug; this limitation must be rechecked interactively outside Codex.
 
 ## Known warnings and risks

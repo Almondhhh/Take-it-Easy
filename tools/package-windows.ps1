@@ -6,10 +6,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
-$Source = Join-Path $ProjectRoot "build\$Toolchain-win32\bin\ParadigmsGame\Release"
+$Source = Join-Path $ProjectRoot "build\$Toolchain-win32\bin\TimedRestaurant\Release"
 $Destination = Join-Path $ProjectRoot 'dist\windows-x86'
 
-if (-not (Test-Path (Join-Path $Source 'ParadigmsGame.exe'))) {
+if (-not (Test-Path (Join-Path $Source 'TimedRestaurant.exe'))) {
     throw 'Release executable not found. Build Release before packaging.'
 }
 
