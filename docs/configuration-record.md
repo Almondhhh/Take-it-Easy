@@ -21,8 +21,8 @@ Date: 2026-11-30 (Asia/Shanghai)
    `external/cocos2d-x` and pinned it as a Git submodule.
 2. Installed the official third-party dependency archive without executing
    the engine's Python 2-only scripts.
-3. Added a reproducible modern Windows SDK compatibility patch for the
-   engine's EditBox implementation.
+3. Added private CMake compile definitions for the engine's obsolete Win32
+   EditBox indices, without modifying the pinned engine submodule.
 4. Added CMake presets for Visual Studio 2026 and Visual Studio 2022.
 5. Added a C++17 core library, CTest smoke test, graphical smoke scene,
    build wrapper, packaging script, Git rules, and collaboration docs.

@@ -11,14 +11,6 @@ if (-not (Test-Path (Join-Path $EngineRoot 'cocos\CMakeLists.txt'))) {
     throw 'Cocos2d-x submodule is missing. Run: git submodule update --init'
 }
 
-$PatchFile = Join-Path $ProjectRoot 'patches\cocos2d-x-4.0-win64.patch'
-& git -C $EngineRoot apply --check $PatchFile 2>$null
-if ($LASTEXITCODE -eq 0) {
-    & git -C $EngineRoot apply $PatchFile
-    if ($LASTEXITCODE -ne 0) { throw 'Failed to apply the Windows x64 engine patch.' }
-    Write-Host 'Applied the Cocos2d-x 4.0 Windows x64 compatibility patch.'
-}
-
 if (Test-Path $VersionFile) {
     Write-Host 'Cocos2d-x third-party dependencies are already installed.'
     exit 0

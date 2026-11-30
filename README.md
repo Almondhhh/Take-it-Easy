@@ -71,9 +71,9 @@ prebuilt libraries. The presets therefore target Win32 intentionally; do not
 change them to x64 unless the team also rebuilds and validates every engine
 dependency for x64.
 
-The bootstrap script applies `patches/cocos2d-x-4.0-win64.patch`. This small
-compatibility patch replaces obsolete `GWL_*` indices with pointer-width-safe
-`GWLP_*` indices for modern Windows SDKs.
+The top-level CMake configuration translates two obsolete `GWL_*` identifiers
+to pointer-width-safe `GWLP_*` identifiers while compiling the engine. This
+keeps the pinned Cocos2d-x submodule unchanged and the Git worktree clean.
 
 ## Smoke-test controls
 

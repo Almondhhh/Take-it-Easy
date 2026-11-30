@@ -18,6 +18,16 @@ set(CMAKE_MODULE_PATH "${COCOS2DX_ROOT_PATH}/cmake/Modules/")
 include(CocosBuildSet)
 add_subdirectory("${COCOS2DX_ROOT_PATH}/cocos" "${ENGINE_BINARY_PATH}/cocos/core")
 
+# Cocos2d-x 4.0 uses legacy Win32 window index names that are no longer
+# exposed for modern 64-bit host compilers. Keep the engine submodule clean
+# and translate those identifiers only while compiling the engine.
+if(WINDOWS)
+    target_compile_definitions(cocos2d PRIVATE
+        GWL_WNDPROC=GWLP_WNDPROC
+        GWL_USERDATA=GWLP_USERDATA
+    )
+endif()
+
 add_library(game_core STATIC
     src/core/EnvironmentInfo.cpp
     src/core/EnvironmentInfo.h
