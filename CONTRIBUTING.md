@@ -5,8 +5,8 @@
 1. Pull `main` and initialize the Cocos2d-x submodule.
 2. Create a short branch such as `feature/order-timer` or
    `fix/station-collision`.
-3. Confirm ownership of the task with the other teammate to avoid editing the
-   same scene or resource file at the same time.
+3. Confirm ownership of the task with the other team members to avoid editing
+   the same scene or resource file at the same time.
 
 ## Code boundaries
 
