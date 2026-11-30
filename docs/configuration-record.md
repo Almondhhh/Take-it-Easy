@@ -42,6 +42,7 @@ Date: 2026-11-30 (Asia/Shanghai)
 - Graphical window creation: passed.
 - Cocos keyboard callback after synthetic W key: passed.
 - Release delivery directory with EXE and runtime DLLs: created.
+- Packaged Release executable window launch: passed.
 - Release CTest executable: built, but execution was blocked by the managed
   execution environment (`operation not permitted`). The same test passed in
   Debug; this limitation must be rechecked interactively outside Codex.
