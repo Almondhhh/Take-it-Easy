@@ -1,0 +1,17 @@
+﻿GL attrs
+application launch
+create GL view
+GL view ready
+window handle found for icon
+icon resources loaded
+window icons registered
+open scene
+BGM started assets/audio/bgm/kitchen.wav
+BGM started assets/audio/bgm/menu.wav
+BGM started assets/audio/bgm/kitchen.wav
+BGM started assets/audio/bgm/kitchen_level2.wav
+BGM started assets/audio/bgm/kitchen_level3.wav
+BGM started assets/audio/bgm/kitchen_level45.wav
+BGM started assets/audio/bgm/kitchen.wav
+capture success
+D:/TakeItEasy/build/final-evidence/release-windows/b8_six_music/smoke-b8_six_music.png

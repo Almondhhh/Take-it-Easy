@@ -11,6 +11,7 @@
       "displayName": "Visual Studio 2026 Win32 (Cocos2d-x 4.0)",
       "generator": "Visual Studio 18 2026",
       "architecture": "Win32",
+      "toolset": "host=x64",
       "binaryDir": "${sourceDir}/build/vs2026-win32",
       "cacheVariables": {
         "BUILD_TESTING": "ON",
@@ -61,6 +62,18 @@
     {
       "name": "vs2026-release",
       "configurePreset": "vs2026",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "vs2022-debug",
+      "configurePreset": "vs2022",
+      "configuration": "Debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "vs2022-release",
+      "configurePreset": "vs2022",
       "configuration": "Release",
       "output": { "outputOnFailure": true }
     }

@@ -1,0 +1,52 @@
+Take it Easy — 正式背景音乐来源
+
+以下曲目均为 Pixabay Content License（不是 CC0）。
+许可摘要：https://pixabay.com/service/license-summary/
+仅随游戏使用与分发，不作为独立音轨或素材包分发。
+
+bgm/menu.wav — Jazz Cocktail Bar Music / alex-morgan；编辑器试听或自定义关卡；原文件 menu_bgm.mp3
+https://pixabay.com/music/modern-jazz-jazz-cocktail-bar-music-556247/
+
+bgm/kitchen.wav — Baking Time / GoldenSoundLabs；菜单系页面、编辑器未试听时、教学和 01；原文件 game_bgm1.mp3
+https://pixabay.com/music/happy-childrens-tunes-baking-time-217441/
+
+bgm/kitchen_level2.wav — Cute - Funny Kids Music / SunnyVibesAudio；
+原文件 game_bgm2.mp3。Content ID Registered。
+https://pixabay.com/music/happy-childrens-tunes-cute-funny-kids-music-247318/
+
+改动：解码为 44.1 kHz 双声道 16-bit PCM；裁掉极低电平首尾片段、
+约 70 ms 循环交叉淡化和短边界修整，并降低峰值。
+
+正式音效：Kenney（CC0），原包许可证见 licenses/。
+来源：https://kenney.nl/assets/interface-sounds
+ui_click.wav <- click_001.ogg；pickup.wav <- pluck_002.ogg；
+ready_chime.wav <- confirmation_002.ogg；error_soft.wav <- error_004.ogg；
+expired.wav <- minimize_004.ogg；rush.wav <- maximize_005.ogg；
+burn_warning.wav <- bong_001.ogg；burn.wav <- close_004.ogg。
+来源：https://kenney.nl/assets/rpg-audio
+cook_start.wav <- chop.ogg。
+来源：https://kenney.nl/assets/music-jingles
+fail.wav <- jingles_STEEL12.ogg（零星）。
+处理：FFmpeg 解码后单声道 44.1 kHz 16-bit PCM，裁除低电平首尾、
+限时、短淡入淡出及峰值衰减。没有旧占位音或未选素材随游戏分发。
+
+出餐与成功结算音效：Pixabay Content License（非 CC0），同上方许可摘要。
+sfx/serve.wav — Retro Coin 3 / Driken5482；原文件 serve.mp3
+https://pixabay.com/sound-effects/film-special-effects-retro-coin-3-236679/
+sfx/success.wav — Level Passed / Universfield；原文件 success.mp3（一星、二星）
+https://pixabay.com/sound-effects/film-special-effects-level-passed-143039/
+sfx/victory_3star.wav — Victory Fanfare / Universfield；原文件 victory_3star.mp3（三星）
+https://pixabay.com/sound-effects/musical-victory-fanfare-152480/
+处理：FFmpeg 解码、转为单声道 44.1 kHz 16-bit 整数 PCM，保留完整时长。
+
+扩展关卡背景音乐（Pixabay Content License，非 CC0；仅随游戏分发）：
+bgm/kitchen_level3.wav — Coffee Jazz - Coffee Shop Music / alex-morgan（03 烘焙小馆）
+原文件 game_bgm3.mp3；页面标注 AI generated、Content ID Registered。
+https://pixabay.com/music/modern-jazz-coffee-jazz-coffee-shop-music-564274/
+
+bgm/kitchen_level45.wav — Still smells like summer / Chill-music-smeraldelion（04 流动厨房、05 外带小站共用）
+原文件 game_bgm45.mp3；页面标注 AI generated。
+https://pixabay.com/music/funk-still-smells-like-summer-504782/
+
+两首经 FFmpeg 转为普通 PCM，44.1 kHz、16-bit、双声道，保留曲目主体；
+极低电平首尾裁剪、70 ms 循环交叉淡化、1 ms 边界修整，均衡至原 BGM 的 RMS 中值。

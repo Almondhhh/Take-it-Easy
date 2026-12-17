@@ -1,0 +1,2 @@
+﻿Independent source: 66 team code, map, rule and CMake files match.
+Portable audio: 18 WAV files identical to current project.

@@ -1,0 +1,132 @@
+﻿GL attrs
+application launch
+create GL view
+GL view ready
+window handle found for icon
+icon resources loaded
+window icons registered
+open scene
+open entry
+scene init entry
+scene init
+map start
+load entry
+tmx parsed
+../assets/third_party/corner_cafe/source/corner_cafe_tiles.tsx
+tsx bytes loaded
+../assets/selected/style_test/restaurant_style_test_custom.tsx
+tsx bytes loaded
+../assets/selected/formal_maps/restaurant_formal_extra.tsx
+tsx bytes loaded
+tsx parsed
+Ground
+FloorDetails
+Walls
+Furniture
+visual layers built
+map loaded
+101 -> 101
+102 -> 102
+103 -> 103
+104 -> 104
+201 -> 201
+202 -> 202
+203 -> 203
+301 -> 301
+401 -> 401
+105 -> 105
+106 -> 106
+scene built
+open created
+runWithScene returned
+B41 coop window 1024x576 max=0
+BGM started assets/audio/bgm/kitchen.wav
+open entry
+scene init entry
+scene init
+map start
+load entry
+tmx parsed
+../assets/third_party/corner_cafe/source/corner_cafe_tiles.tsx
+tsx bytes loaded
+../assets/selected/style_test/restaurant_style_test_custom.tsx
+tsx bytes loaded
+../assets/selected/formal_maps/restaurant_formal_extra.tsx
+tsx bytes loaded
+tsx parsed
+Ground
+FloorDetails
+Walls
+Furniture
+visual layers built
+map loaded
+101 -> 101
+102 -> 102
+103 -> 103
+104 -> 104
+201 -> 201
+202 -> 202
+203 -> 203
+301 -> 301
+401 -> 401
+105 -> 105
+106 -> 106
+scene built
+open created
+B41 coop window 1024x576 max=0
+BGM started assets/audio/bgm/kitchen.wav
+B4 restart PASS
+open entry
+scene init entry
+scene init
+scene built
+open created
+BGM started assets/audio/bgm/kitchen.wav
+open entry
+scene init entry
+scene init
+scene built
+open created
+open entry
+scene init entry
+scene init
+scene built
+open created
+open entry
+scene init entry
+scene init
+map start
+load entry
+tmx parsed
+../assets/third_party/corner_cafe/source/corner_cafe_tiles.tsx
+tsx bytes loaded
+../assets/selected/style_test/restaurant_style_test_custom.tsx
+tsx bytes loaded
+../assets/selected/formal_maps/restaurant_formal_extra.tsx
+tsx bytes loaded
+tsx parsed
+Ground
+FloorDetails
+Walls
+Furniture
+visual layers built
+map loaded
+101 -> 101
+102 -> 102
+103 -> 103
+104 -> 104
+201 -> 201
+202 -> 202
+203 -> 203
+301 -> 301
+401 -> 401
+105 -> 105
+106 -> 106
+107 -> 107
+scene built
+open created
+BGM started assets/audio/bgm/kitchen_level2.wav
+B4 single round-trip PASS
+capture scheduled
+capture success
+D:/TakeItEasy/build/final-evidence/final-windows/b4_roundtrip/smoke-b4_roundtrip.png

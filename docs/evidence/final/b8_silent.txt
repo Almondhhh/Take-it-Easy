@@ -1,0 +1,42 @@
+﻿GL attrs
+application launch
+create GL view
+GL view ready
+window handle found for icon
+icon resources loaded
+window icons registered
+open scene
+BGM started assets/audio/bgm/kitchen.wav
+B8 saved, reloaded and validated PASS
+open entry
+scene init entry
+scene init
+map start
+map loaded
+101 -> 101
+102 -> 102
+103 -> 103
+104 -> 104
+105 -> 105
+106 -> 106
+107 -> 107
+108 -> 108
+109 -> 109
+110 -> 110
+111 -> 111
+112 -> 112
+113 -> 113
+114 -> 114
+115 -> 115
+scene built
+open created
+SFX started assets/audio/sfx/pickup.wav
+SFX started assets/audio/sfx/pickup.wav
+SFX started assets/audio/sfx/cook_start.wav
+SFX started assets/audio/sfx/ready_chime.wav
+SFX started assets/audio/sfx/pickup.wav
+SFX started assets/audio/sfx/serve.wav
+B8 solo delivered; score=100; stars=3 PASS
+capture scheduled
+capture success
+D:/TakeItEasy/build/final-evidence/final-windows/b8_silent/smoke-b8_silent.png

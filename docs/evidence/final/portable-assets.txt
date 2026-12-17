@@ -1,0 +1,1 @@
+﻿Portable assets OK: 5 maps, 18 tilesets, 189 image references
