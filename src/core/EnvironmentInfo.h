@@ -8,7 +8,7 @@ class EnvironmentInfo final {
 public:
     static constexpr std::string_view projectName() noexcept
     {
-        return "Timed Restaurant";
+        return "Take it Easy";
     }
 
     static std::string_view cppStandard() noexcept;

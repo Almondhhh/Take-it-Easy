@@ -1,0 +1,65 @@
+﻿src/core/OrderBook.cpp:38: void OrderBook::advance(float deltaSeconds, std::vector<GameEvent>& events, RoundStats& stats)
+src/core/OrderBook.cpp:57: void OrderBook::refill()
+src/core/OrderBook.cpp:73: std::vector<OrderBook::ActiveOrder>::const_iterator OrderBook::findActive(
+src/core/OrderBook.cpp:111: std::optional<OrderDelivered> OrderBook::deliver(const RecipeId& recipeId, FulfillmentType fulfillment)
+src/core/RecipeBook.cpp:61: std::optional<RecipeMatch> RecipeBook::bestMatch(const std::vector<Ingredient>& plate, StationType finishStation) const
+src/core/ScoreManager.h:24: int recordDelivery(int orderPoints, int rushExtra = 0)
+src/core/ScoreManager.h:50: int stars(int target) const
+src/core/Stations.cpp:67: class IngredientShelf final : public Interactable {
+src/core/Stations.cpp:81: class Workstation : public Interactable {
+src/core/Stations.cpp:96: class ProcessingStation : public Workstation {
+src/core/Stations.cpp:197: class CuttingBoard final : public ProcessingStation {
+src/core/Stations.cpp:224: class Oven final : public ProcessingStation {
+src/core/Stations.cpp:246: class CookingStove final : public Workstation {
+src/core/Stations.cpp:342: class PlatingCounter final : public Workstation {
+src/core/Stations.cpp:449: class PackagingCounter final : public Workstation {
+src/core/Stations.cpp:509: class ServingCounter final : public Interactable {
+src/core/Stations.cpp:549: class TrashBin final : public Interactable {
+src/core/Stations.cpp:588: std::unique_ptr<Interactable> makeStation(const StationDefinition& definition)
+src/gameplay/DynamicLayout.h:24: void advance(float seconds, const TryMove& tryMove, const Notify& notify)
+src/gameplay/EditableLevel.cpp:65: layout::Point spawnCenter(const Object& object) {
+src/gameplay/EditableLevel.cpp:70: bool place(EditableLevel& level, Object object, std::string& error) {
+src/gameplay/EditableLevel.cpp:82: bool erase(EditableLevel& level, int x, int y) {
+src/gameplay/EditableLevel.cpp:134: std::vector<std::string> validate(const EditableLevel& level) {
+src/gameplay/EditableLevel.cpp:191: const auto origin = spawnCenter(*spawn);
+src/gameplay/GameController.cpp:48: class Round {
+src/gameplay/GameController.cpp:123: class RestaurantGame final : public GameController {
+src/gameplay/GameController.cpp:125: void startLevel(const LevelId&, const LevelRules& rules,
+src/gameplay/GameController.cpp:132: std::vector<ActionResult> update(float deltaSeconds, const std::vector<InteractAction>& actions,
+src/gameplay/GameController.cpp:209: GameSnapshot getSnapshot() const override
+src/gameplay/GameController.cpp:247: std::vector<GameEvent> consumeEvents() override
+src/gameplay/LevelStorage.cpp:52: bool LevelStorage::save(int slot, const EditableLevel& level, bool overwrite, std::string& error) const {
+src/gameplay/LevelStorage.cpp:96: std::optional<EditableLevel> LevelStorage::load(int slot, std::string& error) const {
+src/presentation/audio/AudioManager.cpp:181: void AudioManager::enter(Music music, bool paused)
+src/presentation/audio/AudioManager.cpp:192: Music musicForLevel(std::string_view levelId)
+src/presentation/audio/AudioManager.cpp:204: Music musicForCustom(game::editor::MusicChoice choice)
+src/presentation/audio/AudioManager.cpp:212: void AudioManager::startMusic()
+src/presentation/audio/AudioManager.cpp:266: void AudioManager::leave(bool keepMusic)
+src/presentation/audio/AudioManager.cpp:296: void AudioManager::updatePause()
+src/presentation/logic/LivePresentationBridge.cpp:239: void LivePresentationBridge::startTutorial(const std::vector<StationSpec>& stations) {
+src/presentation/logic/LivePresentationBridge.cpp:257: void LivePresentationBridge::refresh() {
+src/presentation/logic/LivePresentationBridge.cpp:378: std::vector<PresentationFeedback> LivePresentationBridge::updateFrame(float dt,
+src/presentation/logic/LivePresentationBridge.cpp:393: PresentationFeedback LivePresentationBridge::presentFeedback(PresentationAction action, const ActionResult& result) const {
+src/presentation/logic/LivePresentationBridge.cpp:441: void LivePresentationBridge::collectEvents() {
+src/presentation/map/FormalMapView.cpp:59: bool FormalMapView::load(const std::string& resource, std::string& error) {
+src/presentation/map/FormalMapView.cpp:209: void FormalMapView::drawEditableObject(Node* parent, const game::editor::Object& object,
+src/presentation/map/FormalMapView.cpp:250: void FormalMapView::load(const game::editor::EditableLevel& level) {
+src/presentation/map/FormalMapView.cpp:280: bool FormalMapView::moveStation(int candidate, const std::vector<Vec2>& players) {
+src/presentation/map/FormalMapView.cpp:314: const FormalStation* FormalMapView::targetAt(const Vec2& position) const {
+src/presentation/scenes/LevelEditorScene.cpp:352: void LevelEditorScene::redraw() {
+src/presentation/scenes/LevelEditorScene.cpp:429: void LevelEditorScene::save(bool overwrite) {
+src/presentation/scenes/LevelEditorScene.cpp:440: void LevelEditorScene::load() {
+src/presentation/scenes/LevelEditorScene.cpp:457: void LevelEditorScene::previewMusic(bool preview) {
+src/presentation/scenes/LevelEditorScene.cpp:463: void LevelEditorScene::play() {
+src/presentation/scenes/RestaurantScene.cpp:278: Scene* RestaurantScene::open(Page page, int level, const PresentationSnapshot& result, bool cooperative,
+src/presentation/scenes/RestaurantScene.cpp:580: Director::getInstance()->replaceScene(RestaurantScene::open(Page::Result,level_,result));
+src/presentation/scenes/RestaurantScene.cpp:720: button(1,"新手教学",[] { Director::getInstance()->replaceScene(RestaurantScene::open(Page::Tutorial)); });
+src/presentation/scenes/RestaurantScene.cpp:915: Director::getInstance()->replaceScene(RestaurantScene::open(Page::Playing,1));
+src/presentation/scenes/RestaurantScene.cpp:1070: addButton("主菜单",{790,156},[] { Director::getInstance()->replaceScene(RestaurantScene::open(Page::Menu)); },23);
+src/presentation/scenes/RestaurantScene.cpp:1173: button("返回主菜单",169,[] { Director::getInstance()->replaceScene(RestaurantScene::open(Page::Menu)); });
+src/presentation/scenes/RestaurantScene.cpp:1230: void RestaurantScene::keyDown(EventKeyboard::KeyCode key) {
+src/presentation/scenes/RestaurantScene.cpp:1360: void RestaurantScene::showFeedbackEvents() {
+src/presentation/scenes/RestaurantScene.cpp:2380: void RestaurantScene::updateHud() {
+src/presentation/scenes/RestaurantScene.cpp:2696: void RestaurantScene::processCoopFrame(float dt) {
+src/presentation/scenes/RestaurantScene.cpp:2717: void RestaurantScene::updateDynamicLayout(float dt) {
+src/presentation/scenes/RestaurantScene.cpp:2763: void RestaurantScene::update(float dt) {

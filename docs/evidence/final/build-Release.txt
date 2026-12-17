@@ -1,0 +1,35 @@
+﻿  (编译源文件“../../src/app/AppDelegate.cpp”)
+
+D:\TakeItEasy\external\cocos2d-x\cocos\2d\CCNode.h(1859,16): warning C4201: 使用了非标准扩展: 无名称的结构/联合 [D:\TakeItEasy\build\final-standard\TakeItEasy.vcxproj]
+  (编译源文件“../../src/presentation/scenes/LevelEditorScene.cpp”)
+
+D:\TakeItEasy\external\cocos2d-x\cocos\2d\CCNode.h(1859,16): warning C4201: 使用了非标准扩展: 无名称的结构/联合 [D:\TakeItEasy\build\final-standard\TakeItEasy.vcxproj]
+  (编译源文件“../../src/app/AppDelegate.cpp”)
+
+D:\TakeItEasy\external\cocos2d-x\cocos\platform\CCGLView.h(361,45): warning C4100: 'filename': 未引用的参数 [D:\TakeItEasy\build\final-standard\TakeItEasy.vcxproj]
+  (编译源文件“../../src/presentation/scenes/LevelEditorScene.cpp”)
+
+D:\TakeItEasy\external\cocos2d-x\cocos\platform\CCGLView.h(368,58): warning C4100: 'filelist': 未引用的参数 [D:\TakeItEasy\build\final-standard\TakeItEasy.vcxproj]
+  (编译源文件“../../src/presentation/scenes/LevelEditorScene.cpp”)
+
+D:\TakeItEasy\external\cocos2d-x\cocos\platform\CCGLView.h(361,45): warning C4100: 'filename': 未引用的参数 [D:\TakeItEasy\build\final-standard\TakeItEasy.vcxproj]
+  (编译源文件“../../src/app/AppDelegate.cpp”)
+
+D:\TakeItEasy\external\cocos2d-x\cocos\platform\CCGLView.h(368,58): warning C4100: 'filelist': 未引用的参数 [D:\TakeItEasy\build\final-standard\TakeItEasy.vcxproj]
+  (编译源文件“../../src/app/AppDelegate.cpp”)
+
+    正在创建库 D:/TakeItEasy/build/final-standard/Release/TakeItEasy.lib 和对象 D:/TakeItEasy/build/final-standard/Release/TakeItEasy.exp
+LINK : warning LNK4098: 默认库“LIBCMT”与其他库的使用冲突；请使用 /NODEFAULTLIB:library [D:\TakeItEasy\build\final-standard\TakeItEasy.vcxproj]
+  TakeItEasy.vcxproj -> D:\TakeItEasy\build\final-standard\bin\TakeItEasy\Release\TakeItEasy.exe
+  b1_feedback_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\b1_feedback_tests.exe
+  coop_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\coop_tests.exe
+  core_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\core_tests.exe
+  dynamic_layout_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\dynamic_layout_tests.exe
+  expansion_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\expansion_tests.exe
+  game_interface_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\game_interface_tests.exe
+  kitchen_feedback_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\kitchen_feedback_tests.exe
+  level_editor_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\level_editor_tests.exe
+  order_diversity_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\order_diversity_tests.exe
+  restaurant_self_extractor.vcxproj -> D:\TakeItEasy\build\final-standard\Release\restaurant_self_extractor.exe
+  score_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\score_tests.exe
+  v23_recipe_tests.vcxproj -> D:\TakeItEasy\build\final-standard\Release\v23_recipe_tests.exe

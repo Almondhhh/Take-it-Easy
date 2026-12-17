@@ -41,10 +41,11 @@ $CTest = Join-Path (Split-Path $CMake) 'ctest.exe'
 
 Push-Location $ProjectRoot
 try {
-    & $CMake --preset $Toolchain
+    & $CMake --preset $Toolchain '-DCMAKE_POLICY_VERSION_MINIMUM=3.10'
     if ($LASTEXITCODE -ne 0) { throw 'CMake configure failed.' }
 
-    & $CMake --build --preset $Preset --parallel
+    # VS2026 on the reference machine can stall when MSBuild runs projects concurrently.
+    & $CMake --build --preset $Preset --parallel 1
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 
     & $CTest --preset $Preset

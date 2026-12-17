@@ -5,7 +5,7 @@
 class AppDelegate final : private cocos2d::Application {
 public:
     AppDelegate() = default;
-    ~AppDelegate() override = default;
+    ~AppDelegate() override;
 
     void initGLContextAttrs() override;
     bool applicationDidFinishLaunching() override;

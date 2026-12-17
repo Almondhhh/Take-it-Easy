@@ -1,0 +1,12 @@
+﻿GL attrs
+application launch
+create GL view
+GL view ready
+window handle found for icon
+icon resources loaded
+window icons registered
+open scene
+BGM started assets/audio/bgm/kitchen.wav
+Spawn adjacent bottom row PASS
+capture success
+D:/TakeItEasy/build/final-evidence/release-windows/b8_spawn_edge_max/smoke-b8_spawn_edge_max.png

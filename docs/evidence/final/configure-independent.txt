@@ -1,0 +1,31 @@
+﻿-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26300.
+-- The C compiler identification is MSVC 19.52.37029.0
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: D:/DevTools/VSBuildTools2026/VC/Tools/MSVC/14.52.37025/bin/Hostx86/x86/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: D:/DevTools/VSBuildTools2026/VC/Tools/MSVC/14.52.37025/bin/Hostx86/x86/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- PROJECT_NAME:TakeItEasy
+-- PROJECT_SOURCE_DIR:D:/TakeItEasy/build/final-source-unpacked
+-- COCOS2DX_ROOT_PATH:D:/TakeItEasy/build/final-source-unpacked/external/cocos2d-x
+-- CMAKE_MODULE_PATH:D:/TakeItEasy/build/final-source-unpacked/external/cocos2d-x/cmake/Modules/
+-- PROJECT_BINARY_DIR:D:/TakeItEasy/build/final-source-unpacked/build/rebuild
+-- ENGINE_BINARY_PATH:D:/TakeItEasy/build/final-source-unpacked/build/rebuild/engine
+-- PYTHON_PATH:C:/Users/asus/AppData/Local/Microsoft/WindowsApps/python.exe
+-- COCOS_COMMAND_PATH:COCOS_COMMAND-NOTFOUND
+-- HOST_SYSTEM:Windows
+-- CMAKE_GENERATOR: Visual Studio 18 2026
+-- using Windows MSVC generate cocos2d-x project, MSVC_VERSION:1952
+-- LUAJIT32_COMMAND:
+-- LUAJIT64_COMMAND:
+-- cocos_mark_code_files: cocos2d
+-- cocos_mark_code_files: TakeItEasy
+-- Configuring done (4.7s)
+-- Generating done (0.6s)
+-- Build files have been written to: D:/TakeItEasy/build/final-source-unpacked/build/rebuild

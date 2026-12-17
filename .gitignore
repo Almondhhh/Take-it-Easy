@@ -1,6 +1,7 @@
 # CMake and build output
 /build/
 /dist/
+/交付/
 /.cache/
 CMakeCache.txt
 CMakeFiles/
@@ -35,3 +36,8 @@ Desktop.ini
 
 # Downloaded archives
 /external/*.zip
+
+# Cozy Interiors license forbids sharing the pack or derived standalone tilesets.
+# Each collaborator obtains the ZIP from the author and builds the local atlas.
+/resources/assets/third_party/cozy_interiors/original/*.zip
+/resources/assets/selected/tilesets/cozy_restaurant_atlas.png

@@ -1,0 +1,27 @@
+opening-day seed=2201
+1 D02 normal
+2 D03 normal
+3 D01 normal
+4 D04 normal
+5 D02 normal
+6 D05 normal
+7 D01 normal
+8 D02 normal
+9 D05 normal
+10 D06 normal
+11 D03 normal
+12 D01 normal
+lunch-rush seed=2202
+1 D04 normal
+2 D01 normal
+3 D06 normal
+4 D05 normal
+5 D02 normal
+6 D04 normal
+7 D05 normal
+8 D02 normal
+9 D03 normal
+10 D06 normal
+11 D05 normal
+12 D02 normal
+Order diversity checks passed.
