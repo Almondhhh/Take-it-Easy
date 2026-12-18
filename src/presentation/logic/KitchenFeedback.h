@@ -152,18 +152,22 @@ inline std::string stationPrompt(const StationViewData& station, const Inventory
 {
     using game::core::StationState;
     using game::core::StationType;
-    if (station.state == StationState::Burned) return "已烧焦 · E 取走后丢弃";
-    if (station.state == StationState::Processing) return "加工中 · 请稍候";
+    if (station.state == StationState::Burned) return "已烧焦，按 E 取走后丢弃";
+    if (station.state == StationState::Processing) return "加工中";
+    // 切配和烘烤产出中间食材，需要继续操作，不能提示为可交付的成品。
+    if (station.state == StationState::Ready &&
+        (station.type == StationType::CuttingBoard || station.type == StationType::Oven))
+        return "E 取回食材";
     if (station.state == StationState::Ready || station.state == StationState::DishReady)
         return "E 取出成品";
     if (station.type == StationType::IngredientShelf) return "E 取料";
     if (station.type == StationType::TrashBin) return held.itemId.empty() ? "选中要丢弃的物品" : "E 丢弃一份";
     if (itemStateBadge(held.itemId) == "焦" && station.state != StationState::Plating)
-        return "食物已烧焦 · 请到垃圾桶丢弃";
+        return "请把烧焦的食物丢进垃圾桶";
     const bool unpacked = held.itemId.rfind("DISH_", 0) == 0;
     const bool packed = held.itemId.rfind("PACKED_DISH_", 0) == 0;
     if (station.type == StationType::ServingCounter) {
-        if (packed) return "已打包 · 请去外带口";
+        if (packed) return "请到外带口交付";
         return unpacked ? "E 尝试交付" : "请选择成品菜";
     }
     if (station.type == StationType::TakeawayServingCounter) {
@@ -171,26 +175,26 @@ inline std::string stationPrompt(const StationViewData& station, const Inventory
         return packed ? "E 交付外带" : "请选择已打包的成品菜";
     }
     if (station.type == StationType::PackagingCounter) {
-        if (packed) return "已打包 · 请去外带口";
-        return unpacked ? "E 放入成品 · 自动打包" : "请选择未打包的成品菜";
+        if (packed) return "请到外带口交付";
+        return unpacked ? "按 E 放入成品并打包" : "请选择未打包的成品菜";
     }
     if (station.type == StationType::Oven) {
         if (held.itemId == "RAW_TOMATO") return "番茄需先切配";
-        if (held.itemId == "BAKED_TOMATO") return "已烤好 · 请装盘";
-        return held.itemId == "CHOPPED_TOMATO" ? "E 放入切好番茄 · 自动烘烤" : "请选择切好的番茄";
+        if (held.itemId == "BAKED_TOMATO") return "已烤好，请装盘";
+        return held.itemId == "CHOPPED_TOMATO" ? "按 E 放入切好的番茄开始烘烤" : "请选择切好的番茄";
     }
     const bool hasIngredient = held.itemId.rfind("RAW_", 0) == 0 || held.itemId.rfind("CHOPPED_", 0) == 0 ||
         held.itemId == "BREAD" || held.itemId == "MILK" || held.itemId == "CHEESE" ||
         held.itemId == "BAKED_TOMATO";
     if (station.type == StationType::CuttingBoard && itemStateBadge(held.itemId) == "切")
-        return "已切配 · 请选择未处理的食材";
+        return "请选择未切配的食材";
     const std::string put = hasIngredient ? "E 放入食材" : "选择食材后按 E 放入";
     if (station.state != StationState::Plating) return put;
     if (station.canConfirm) {
         return std::string(station.type == StationType::CookingStove ? "F 确认烹饪" : "F 确认装盘") +
-               " · R 撤回食材";
+               "，R 撤回食材";
     }
-    return put + " · R 撤回 · " + station.missingLabel;
+    return station.missingLabel + "，" + put + "，R 撤回";
 }
 
 }

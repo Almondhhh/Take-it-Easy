@@ -5,7 +5,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-EXE = Path(os.environ.get("RESTAURANT_EXE", ROOT / "build/vs2026-win32/bin/TimedRestaurantV29/Release/TakeItEasy.exe"))
+EXE = Path(os.environ.get("RESTAURANT_EXE", ROOT / "build/vs2026-win32/bin/TakeItEasy/Release/TakeItEasy.exe"))
 OUT = ROOT / "docs/acceptance"
 OUT.mkdir(parents=True, exist_ok=True)
 VIEWS = ("level1", "level2", "v23_shelves1", "v23_shelves2", "v23_dish_1", "v23_dish_2", "v23_dish_3",

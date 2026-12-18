@@ -52,9 +52,9 @@ int main() {
         const auto bounds = footprints[target];
         p2 = {bounds.x+32,bounds.y+32};
         layout.advance(0,canMove,notify);
-        check(layout.target() == target && events.size() == 1,"paused step");
+        check(layout.target() == target && layout.remainingSeconds() == 4 && events.size() == 1,"paused step");
         layout.advance(3,canMove,notify);
-        check(layout.target() == target && layout.phase() == Phase::Warning,"unstable warning");
+        check(layout.target() == target && layout.phase() == Phase::Warning && layout.remainingSeconds() == 1,"unstable warning");
         layout.advance(1,canMove,notify);
         check(layout.position() == 0 && layout.phase() == Phase::Waiting && layout.target() == target,"P2 blocked at 24");
         layout.advance(2,canMove,notify);

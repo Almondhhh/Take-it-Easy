@@ -88,6 +88,8 @@ set(GAME_SOURCES
     src/presentation/map/FormalMapView.h
     src/presentation/scenes/LevelEditorScene.cpp
     src/presentation/scenes/RestaurantScene.cpp
+    src/presentation/scenes/RestaurantTutorial.cpp
+    src/presentation/scenes/RestaurantSmoke.cpp
     src/presentation/scenes/RestaurantScene.h
 )
 
@@ -114,6 +116,10 @@ enable_team_warnings(${APP_NAME})
 if(MSVC)
     # 本机 VS2026 的 mspdbsrv 与编译器版本不一致；/Z7 保留源码调试信息。
     target_compile_options(${APP_NAME} PRIVATE $<$<CONFIG:Debug>:/Z7>)
+    # 引擎预编译的 JPEG/WebP 请求静态 CRT，GLFW/PNG 请求发布版 CRT。
+    # 仅游戏进程统一使用与引擎源码一致的 /MD 或 /MDd，启动器仍独立使用 /MT。
+    target_link_options(${APP_NAME} PRIVATE /NODEFAULTLIB:LIBCMT
+        $<$<CONFIG:Debug>:/NODEFAULTLIB:MSVCRT>)
 endif()
 
 setup_cocos_app_config(${APP_NAME})

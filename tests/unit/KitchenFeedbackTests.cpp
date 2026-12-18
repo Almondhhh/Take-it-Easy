@@ -79,6 +79,10 @@ void testViews()
     station.state = StationState::Ready;
     check(stationPrompt(station,{"BURNT_DISH_D03",{},1}) == "E 取出成品",
           "Taking a ready dish takes precedence over held burnt dish");
+    for (const auto stationType : {StationType::CuttingBoard,StationType::Oven}) {
+        station.type = stationType;
+        check(stationPrompt(station,{}) == "E 取回食材","Intermediate ingredients are not finished dishes");
+    }
 }
 
 void testCooperativeLayout()

@@ -11,6 +11,7 @@
 #include <fstream>
 #if CC_TARGET_PLATFORM == CC_PLATFORM_WIN32
 #include <windows.h>
+#include <filesystem>
 #endif
 
 namespace {
@@ -77,8 +78,20 @@ bool AppDelegate::applicationDidFinishLaunching()
     director->setAnimationInterval(1.0F / 60.0F);
     FileUtils::getInstance()->addSearchPath("Resources");
     if (smoke) {
+#if CC_TARGET_PLATFORM == CC_PLATFORM_WIN32
+        // Windows 窄字符环境变量使用系统代码页，Cocos 要求 UTF-8。
+        // 直接读取宽字符，避免中文路径在用户设置和截图写入时被二次转码。
+        if (const auto* writable = _wgetenv(L"RESTAURANT_SMOKE_WRITABLE"); writable && *writable) {
+            const std::filesystem::path directory(writable);
+            std::error_code error;
+            std::filesystem::create_directories(directory, error);
+            if (error) { smokeTrace("invalid writable directory"); return false; }
+            FileUtils::getInstance()->setWritablePath((directory / "").generic_u8string());
+        }
+#else
         if (const char* writable = std::getenv("RESTAURANT_SMOKE_WRITABLE"))
             FileUtils::getInstance()->setWritablePath(writable);
+#endif
     }
 #if CC_ICON_SET_SUPPORT
     view->setIcon("assets/ui/app_logo.png");
@@ -109,7 +122,7 @@ bool AppDelegate::applicationDidFinishLaunching()
     const bool movingSmoke = viewName.rfind("b7_",0) == 0;
     const bool bakerySmoke = viewName.rfind("b5_",0) == 0;
     const bool takeawaySmoke = viewName.rfind("b63_",0) == 0 || viewName.rfind("b81_",0) == 0 ||
-        viewName == "b6_takeaway" || viewName == "b6_coop" || viewName == "b6_packed" ||
+        viewName == "b6_trash" || viewName == "b6_takeaway" || viewName == "b6_coop" || viewName == "b6_packed" ||
         viewName == "b62_processing" || viewName == "b62_ready" || viewName == "b62_help";
     const bool resultAudioSmoke = viewName == "b4_audio_restart" || viewName == "b4_audio_return" ||
         viewName == "b4_audio_oneshot";

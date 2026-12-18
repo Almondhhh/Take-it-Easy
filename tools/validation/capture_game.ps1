@@ -2,7 +2,7 @@ param([string]$Configuration = 'Debug')
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$runDir = Join-Path $root "build\vs2026-win32\bin\TimedRestaurantV29\$Configuration"
+$runDir = Join-Path $root "build\vs2026-win32\bin\TakeItEasy\$Configuration"
 $exe = Join-Path $runDir 'TakeItEasy.exe'
 $out = Join-Path $root 'docs\acceptance'
 New-Item -ItemType Directory -Path $out -Force | Out-Null
@@ -15,13 +15,13 @@ $views = [ordered]@{
     interact = 'interaction_e.png'
     debug = 'f3_debug.png'
     pause = 'pause.png'
-    result = 'result.png'
+    ui_win = 'result.png'
 }
 foreach ($view in $views.Keys) {
     $env:RESTAURANT_SMOKE_VIEW = $view
     $tracePath = Join-Path $runDir 'smoke-trace.txt'
     Remove-Item -LiteralPath $tracePath -ErrorAction SilentlyContinue
-    $process = Start-Process -FilePath $exe -WorkingDirectory $runDir -PassThru
+    $process = Start-Process -FilePath $exe -WorkingDirectory $runDir -WindowStyle Hidden -PassThru
     try {
         $source = $null
         for ($attempt = 0; $attempt -lt 40; $attempt++) {

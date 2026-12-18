@@ -61,6 +61,10 @@ foreach ($d in @(@(1,0),@(-1,0),@(0,-1),@(0,1))) {
 }
 if (!$second) { throw 'Invalid P2 spawn' }
 $points = $fifth.SelectNodes("//objectgroup[@name='InteractionPoints']/object")
+# 垃圾桶与烘烤台相邻，检查完整的玩家碰撞体能否到达预设交互点。
+$trash = $fifth.SelectSingleNode("//objectgroup[@name='InteractionPoints']/object[properties/property[@name='stationId' and @value='401']]")
+if (!$trash -or !(Clear-Point $trash.x $trash.y)) { throw 'Trash interaction point obstructed' }
+$trashKey = [int]$trash.y * 1000 + [int]$trash.x
 foreach ($origin in @(@($firstX,$firstY),$second)) {
     $queue=[Collections.Generic.Queue[int]]::new()
     $reached=[Collections.Generic.HashSet[int]]::new()
@@ -77,5 +81,7 @@ foreach ($origin in @(@($firstX,$firstY),$second)) {
         }
     }
     if (!$reached.Contains([int](608+192*1000))) { throw "Level 05 oven unreachable from $origin" }
+    if (!$reached.Contains($trashKey)) { throw "Level 05 trash unreachable from $origin" }
+    "level_05 : trash ($($trash.x),$($trash.y)) reachable from ($($origin -join ','))"
     "level_05 : radius-9 BFS from ($($origin -join ',')) reaches oven at (608,192); visited $($reached.Count) positions"
 }

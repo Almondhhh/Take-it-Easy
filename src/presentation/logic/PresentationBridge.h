@@ -41,6 +41,8 @@ struct StationViewData {
     game::core::StationState state = game::core::StationState::Idle;
     std::optional<float> secondsUntilBurned;
     float remainingProcessingSeconds = 0;
+    // 保留工位内每件材料的状态，供教学在撤回或重新放入时判断缺少哪一种。
+    std::vector<std::string> ingredientIds;
     bool canConfirm = false;
     std::string missingLabel;
 };

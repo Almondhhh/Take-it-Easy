@@ -18,6 +18,8 @@ public:
     int position() const { return position_; }
     int target() const { return target_; }
     Phase phase() const { return phase_; }
+    // HUD 仅读取当前阶段的剩余时间，暂停和恢复均沿用关卡时钟。
+    float remainingSeconds() const { return remaining_; }
 
     // tryMove 成功才提交位置；notify 通知场景。一个时间步可继续推进下一阶段。
     template<class TryMove, class Notify>

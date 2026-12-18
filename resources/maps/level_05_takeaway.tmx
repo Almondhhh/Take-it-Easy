@@ -581,7 +581,7 @@
       </properties>
       <point />
     </object>
-    <object id="43" name="Station 401" type="InteractionPoint" x="672" y="160">
+    <object id="43" name="Station 401" type="InteractionPoint" x="672" y="140">
       <properties>
         <property name="stationId" type="int" value="401" />
       </properties>
