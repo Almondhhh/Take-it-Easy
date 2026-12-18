@@ -1,219 +1,110 @@
 # 轻松小厨（Take It Easy）
 
-C++17 and Cocos2d-x 4.0 baseline for the Programming Paradigms course project.
-The selected topic is **轻松小厨（Take It Easy）**, inspired by cooperative kitchen
-games. The default entry opens five formal TMX maps with character movement,
-collision, station interaction, orders, processing, plating, scoring, pause,
-and result screens. Songzi's P0 single-player controller supplies the game
-state. 旧灰盒不进入正式目标；CSV 解析单元测试仍保留。历史工程归档见[工程审查](docs/ENGINEERING_REVIEW.md)。
+**同济大学 2026 年《程序设计范式》期末团队项目 · 限时餐厅**
 
-正式版提供五关、七种食材与八道菜。每位玩家有九格库存，同一物品每格最多三件；
-一次只选中并操作一件，不代表角色所有库存最多一件。另有同屏双人、连击、
-动态工位、烘烤、外带及自制关卡试玩。
+在限时内按订单备料、切配、烹饪、装盘并出餐。游戏支持**单人**和**本地同屏双人**，共有七种食材、八道菜和五个正式关卡，包含新手教学、连击计分、动态炉灶、烘烤、外带订单和关卡编辑器。
 
-The current UI uses the bundled Fusion Pixel Font and Cream Cozy Pixel UI art.
-The window can be resized or maximized with the standard Windows controls. See
-[本轮验收](docs/TEST_REPORT.md)及[答辩索引](docs/FINAL_TECHNICAL_INDEX.md)。
+## 下载与快速开始
 
-## Locked environment
+1. 打开 [GitHub 正式发行页](https://github.com/Almondhhh/Take-it-Easy/releases/tag/course-final)，下载 **Assets（附件）** 中的完整项目 ZIP。GitHub 自动生成的「Source code」压缩包不是可运行版，也不包含子模块的内容。
+2. 完整解压，打开 `Windows_可运行版`，双击 `TakeItEasy.exe`。请把 EXE、DLL 和 `Resources` 留在同一目录。也可运行同一完整包内的 Windows 单文件版。
+3. 第一次玩可先选 **新手教学**，练习制作沙拉和煎蛋；直接游玩则选 **开始游戏 → 单人或双人 → 关卡**。
 
-- Windows 11 x64 host; Win32/x86 game target
-- Cocos2d-x 4.0 (`cocos2d-x-4.0`, commit `e3438ed3fd10a304b7ca2cd3dad9b29fead818d2`)
-- Visual Studio 2026 Build Tools 18.12.1，MSVC 19.52.37029（工具集 14.52.37025）
-- Windows SDK 10.0.26100.0
-- CMake 4.3.1 from Visual Studio on the reference machine
-- C++17 for team-owned code
+## 游戏玩法与操作
 
-Visual Studio 2022 with the v143 desktop C++ workload is also represented by
-a CMake preset for teammates who use it. That preset is not validated on the
-reference machine because its VS 2022 installation currently lacks the C++
-workload.
+- **移动：** 单人／P1 用 `W` `A` `S` `D`；双人模式中 P2 用方向键。
+- **交互：** 单人／P1 用 `E`，P2 用 `J`。靠近工位后可取料、放料、取走加工品或交付订单，具体操作取决于当前物品与工位状态。
+- **确认和撤回：** 单人／P1 用 `F` 确认装盘或开火，`R` 撤回装盘台或炉灶中尚未确认的最后一份配料；P2 对应用 `K` 和 `L`。
+- **切换背包格：** 单人／P1 用主键盘 `1–9`；P2 用右侧数字小键盘 `1–9`（建议开启 Num Lock）。单人模式也可用左、右方向键循环切格。
+- **暂停：** `Esc` 打开暂停菜单。暂停时关卡、订单和加工计时停止，可继续或重新开始。
 
-## First-time setup
+每位玩家拥有**独立九格背包**，同种物品每格最多三件，每次只选中并操作其中一件。开局后，按订单栏的原料与处理提示制作菜品，及时取走成品，再交到对应出餐口。超时、错口或错误菜品不会计作成功出餐。
 
-完整项目包中的「项目源码」已包含引擎和依赖，直接进入该目录构建，无需下载。
-从团队 Git 克隆时（集成后），先初始化引擎子模块并补齐依赖：
+### 八道菜
+
+基础食材为番茄、生菜、蘑菇、鸡蛋、牛奶、面包和奶酪。炉灶和装盘台放齐食材后都要按确认键；烘烤台放入切好的番茄后开始烘烤。
+
+- **番茄生菜沙拉：** 切番茄和生菜，放到装盘台确认。
+- **蘑菇汤：** 切蘑菇，和牛奶一起放入炉灶确认。
+- **煎蛋：** 将生鸡蛋放入炉灶确认。
+- **蔬菜汉堡：** 切番茄和生菜，加入面包，在装盘台确认。
+- **平底锅蘑菇披萨：** 切蘑菇，和面包、奶酪一起放入炉灶确认。
+- **蘑菇芝士烘蛋：** 切蘑菇，和鸡蛋、奶酪一起放入炉灶确认。
+- **烤番茄小碟：** 番茄先切再烤，取出后在装盘台确认。
+- **烤番茄芝士吐司：** 番茄先切再烤，和面包、奶酪一起放到装盘台确认。
+
+## 游戏特色与五个正式关卡
+
+下列目标分数为三星门槛。只要得分为正即有一星，达到目标一半（向上取整）为二星；达到目标不会提前结束关卡。同一队伍若在上次成功出餐后 12 秒内再次交付，可叠加连击奖励，每单最多额外加 60 分。
+
+1. **开张日：150 秒，500 分。** 四道基础菜，适合熟悉切配、炉灶和出餐。
+2. **午间高峰：180 秒，800 分。** 六道基础菜，同时最多三张订单，并可能出现急单。
+3. **烘焙小馆：180 秒，650 分。** 八道菜；切好的番茄烤 5 秒，烤好后有 7 秒取出，逾时会烧焦。
+4. **流动厨房：180 秒，750 分。** 八道菜，炉灶在三个位置间移动，先预告落点。若落点被占最多等待 3 秒，仍未清空则取消此次移动。移动不重置炉灶菜品或进度。
+5. **外带小站：180 秒，750 分。** 八道菜均可出现堂食和外带单。纸袋订单先到打包台处理 2.5 秒，再交外带口；正确交付外带单额外加 25 分。
+
+主菜单、选关和新手教学使用 **Baking Time**。各关音乐与作者见[音频署名和许可](resources/assets/audio/LICENSE.txt)。
+
+![流动厨房：动态炉灶落点预警的实际截图](docs/evidence/final/04-动态预警.png)
+
+## 关卡编辑器
+
+从主菜单进入 **关卡编辑器**，可新建地图或载入「示例厨房」。左键放置，右键删除；出生点占 1 格，工位占 2×2 格。可配置时长、目标分数、单双人、菜谱预设、订单数及背景音乐，也可试听。
+
+地图可保存到五个本地槽位；通过工位和可达性检查后即可试玩。试玩时可从暂停或结算页返回编辑器，保留当前布局和设置。见[编辑器操作说明](docs/LEVEL_EDITOR.md)。
+
+## 技术架构与主要目录
+
+- [`src/app/`](src/app/) 与 [`src/platform/`](src/platform/)：应用入口、窗口与平台接口。
+- [`src/core/`](src/core/) 与 [`src/gameplay/`](src/gameplay/)：C++ 游戏规则、角色库存、工位、订单和计分。控制器接收交互命令，推进游戏时钟并输出状态。
+- [`src/presentation/`](src/presentation/)：Cocos2d-x 场景、地图显示、输入、UI 与声音。表现层通过桥接接口提交动作、读取状态快照和事件。
+- [`resources/`](resources/)：正式地图、菜单规则和游戏资源；[规则配置](resources/data/RestaurantRules.h)集中记录菜谱与关卡参数。
+- [`tests/`](tests/) 与 [`tools/`](tools/)：自动化测试与依赖准备、构建、打包和验证脚本。
+- [`docs/`](docs/)：设计说明、验收证据、课程核对与授权记录。
+
+代码分别使用 STL 容器与迭代器、工位类虚函数多态，以及 C++17 的 `std::variant`、`std::optional`。职责与源码实例见[技术索引](docs/FINAL_TECHNICAL_INDEX.md)。
+
+## 开发环境、依赖与源码构建
+
+- **已验证平台：** Windows 11 x64；游戏目标为 **Win32（x86）**，需可用的 OpenGL 图形驱动。未验证 Linux 或 macOS。
+- **编译器：** C++17；Visual Studio 2026 Build Tools 18.12.1，MSVC 19.52.37029（工具集 14.52.37025），Windows SDK 10.0.26100.0。
+- **构建工具：** 实测使用 Visual Studio 自带的 CMake / CTest 4.3.1-msvc1。请安装「使用 C++ 的桌面开发」及 CMake 工具。仓库也提供 VS2022 / v143 预设，**未在验收环境实测**。
+- **依赖：** Cocos2d-x **4.0**，子模块固定到 `e3438ed3fd10a304b7ca2cd3dad9b29fead818d2`，附带 Win32 预编译依赖 `metal-support-22`。Windows 音频使用 XAudio2；关卡存档使用引擎提供的 tinyxml2。
+
+### 准备源码
+
+- **完整项目 ZIP：** 进入解压出的 `项目源码`。其中已有引擎和 Win32 依赖，不用运行子模块命令或再下载。
+- **从 Git 克隆：** 使用有仓库读取权限的 GitHub 账号。依次运行以下命令；如需复现现有正式发行，可在最后两条命令前先执行 `git switch --detach course-final`。
 
 ```powershell
-git clone <repository-url>
-cd <repository-directory>
+git clone https://github.com/Almondhhh/Take-it-Easy.git
+cd Take-it-Easy
 git submodule update --init
-powershell -ExecutionPolicy Bypass -File tools/bootstrap-engine.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/bootstrap-engine.ps1
 ```
 
-Do not run the engine's Python 2 `setup.py` or `download-deps.py`. The project
-bootstrap script installs the exact dependency archive without changing PATH
-or the installed Python versions.
+### 配置、构建、测试及启动
 
-## Build with Visual Studio 2026
-
-Use a Developer PowerShell for Visual Studio, then:
+在项目源码根目录打开 **Developer PowerShell for VS 2026**：
 
 ```powershell
 cmake --preset vs2026 '-DCMAKE_POLICY_VERSION_MINIMUM=3.10'
 cmake --build --preset vs2026-debug --parallel 1
 ctest --preset vs2026-debug
-```
-
-Open `build/vs2026-win32/TakeItEasy.slnx`. Select `TakeItEasy` as
-the startup project, set breakpoints, and press F5.
-
-若 `cmake` 不在 PATH，可使用 Visual Studio 安装目录内
-`Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/` 的 `cmake.exe`
-与 `ctest.exe`。也可运行定位工具的包装脚本：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools/build.ps1 -Configuration Debug
-```
-
-For a Release build:
-
-```powershell
 cmake --build --preset vs2026-release --parallel 1
 ctest --preset vs2026-release
 ```
 
-## Build with Visual Studio 2022
+构建后运行 `.\build\vs2026-win32\bin\TakeItEasy\Release\TakeItEasy.exe`，或在相同路径下使用 `Debug` 配置的 EXE。不要把 EXE 与同目录 DLL、`Resources` 分开。若当前 PowerShell 找不到 CMake，可在仓库运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Configuration Release`，让[构建脚本](tools/build.ps1)尝试定位 VS 自带的工具并执行构建和测试。
 
-Install the **Desktop development with C++** workload, then substitute
-`vs2022`, `vs2022-debug`, or `vs2022-release` in the commands above.
+## 测试与技术文档
 
-The Cocos2d-x 4.0 official Windows dependency bundle contains Win32
-prebuilt libraries. The presets therefore target Win32 intentionally; do not
-change them to x64 unless the team also rebuilds and validates every engine
-dependency for x64.
+- [最终测试报告](docs/TEST_REPORT.md)和[原始测试证据](docs/evidence/final/)记录 Win32 Debug、Release 以及独立解包源码重建 Release，三次均为 **11/11 项 CTest 通过**。便携版解包启动、单文件版启动与退出也有记录；这些是已有验收结果，不是本次 README 编辑新跑的测试。
+- [功能核查与演示](docs/FEATURE_EVIDENCE.md) · [设计和答辩技术索引](docs/FINAL_TECHNICAL_INDEX.md) · [课程要求与 Git 协作](docs/COURSE_AND_GIT.md) · [AI 辅助开发索引](docs/AI_ASSISTANCE.md)
 
-The top-level CMake configuration translates two obsolete `GWL_*` identifiers
-to pointer-width-safe `GWLP_*` identifiers while compiling the engine. This
-keeps the pinned Cocos2d-x submodule unchanged and the Git worktree clean.
 
-## Portable Windows delivery
+## 第三方资源与许可
 
-构建后运行 `build/vs2026-win32/bin/TakeItEasy/Release/TakeItEasy.exe`（Debug 同理）。
-从正式 ZIP 解压后直接运行「Windows_可运行版」里的 `TakeItEasy.exe`。
-必须将 EXE、DLL 和 `Resources` 保持同目录。
+引擎 **Cocos2d-x** 按 MIT 许可使用。美术、字体和声音使用了 Corner Cafe、Slopbot、Cream Cozy、Fusion Pixel Font、Kenney 与 Pixabay 等来源；Baking Time 的作者为 **GoldenSoundLabs**。使用和再分发请遵守各自许可，不要把随游戏分发的音轨或美术作为独立素材包再分发。
 
-The game needs its `Resources` directory and runtime DLLs. Package the current
-Release output, then build the self-extracting single EXE with PowerShell 7:
-
-```powershell
-cmake --build --preset vs2026-release --target restaurant_self_extractor --parallel 1
-pwsh -NoProfile -File tools/package-windows.ps1 -PackageName TakeItEasy-20261212-win32
-pwsh -NoProfile -File tools/build-single-exe.ps1 -PackageName TakeItEasy-20261212-win32
-```
-
-The package script reads the executable subdirectory from the CMake cache.
-It creates a portable folder, a ZIP, and, after the final command, a single
-`-onefile.exe` under `dist/`. The single EXE expands the ZIP into a temporary
-directory, waits for the game to close, then removes that directory. It does
-not install or change system settings. Windows 10/11 x64 with an OpenGL capable
-graphics driver is expected. The bundle includes the x86 MSVC runtime DLLs.
-见[本轮测试报告](docs/TEST_REPORT.md)；旧包见[历史打包记录](docs/PACKAGING_V23.md)。
-
-## Smoke-test controls
-
-The application uses a 1280 x 720 design resolution in a 1024 x 576 window.
-
-- On the main menu, click **新手教学** to practise in the first kitchen with
-  the existing salad and fried egg recipes. The two tutorial orders have frozen
-  countdowns while station processing still runs. The salad must be retrieved
-  and delivered before the fried egg lesson begins; one finished fried egg is
-  then delivered at the serving counter. Click **跳过教学** to start level one
-  immediately; completing both deliveries also starts level one.
-  Return to the main menu and choose **新手教学** to replay it.
-- Click **开始游戏**, choose single-player or local co-op, then select any
-  of the five levels.
-- Move with WASD. Diagonal movement is normalized. Walls, stations, furniture
-  and the second level's central island use the TMX `Collision` rectangles.
-- Move the mouse over a station to see its Chinese name. Approach any open
-  side of its actual footprint to see the translucent **E** cue; walls and
-  counters still block interaction.
-- E interacts with the selected station. F confirms a recipe on the plating
-  counter or stove; R withdraws the latest ingredient from either station. Orders, processing,
-  scoring and results use the P0 gameplay controller.
-- The seven shelves provide tomato, lettuce, mushroom, egg, milk, bread and
-  cheese. Use the cutting board for tomato, lettuce and mushroom only. Place
-  chopped tomato plus chopped lettuce on the plating counter for a salad;
-  add bread for a vegetable burger. Press F to finish a cold dish, then E to
-  collect it. The stove accepts chopped mushroom plus milk for soup; raw egg
-  for fried egg; bread plus chopped mushroom plus cheese for pizza; chopped
-  mushroom plus egg plus cheese for the baked omelet. Add every required item
-  with E, then press F to confirm the complete recipe and start heating. Take the ready
-  dish with E before it burns, then deliver it at the serving counter.
-- In single-player, main-row **1–9** directly select the centered nine slots;
-  left and right arrows also cycle them. In co-op, P1 uses WASD, E/F/R and
-  main-row **1–9**; P2 uses the arrow keys, J/K/L and the right-side numeric
-  keypad **1–9** (Num Lock recommended). The two nine-slot groups share one row.
-  See [co-op controls and checks](docs/B4_COOP.md). Only the selected slot is held by the
-  character. The controller owns all item counts, with at most three items
-  of the same item ID per slot.
-- B4.1 rates both modes identically: zero points earns zero stars, a positive
-  score starts at one, half the target (rounded up) earns two, and the target
-  earns three (500 / 800 / 650 / 750 / 750). Reaching it does not end a round
-  early or gate level selection.
-- Processing and burn risk appear as separate bars above the station. The
-  Slopbot cooking assets supply ingredient/dish icons and animated effects.
-- Escape opens pause controls and help. F3 toggles collision/station debug
-  information. F12 captures the current GPU frame to the Cocos writable
-  directory (on Windows, usually `%LOCALAPPDATA%\TakeItEasy`).
-- The controller mapping is in `docs/INTEGRATION_WITH_SONGZI.md`;
-  the earlier graybox notes remain in `docs/GrayboxPrototype.md`.
-- See the [current test report](docs/TEST_REPORT.md) for the latest executable
-  and captures. Open the five [TMX files](resources/maps/) in Tiled 1.12.2;
-  preserve the relative TSX and PNG paths.
-
-## 扩展关卡试玩
-
-- **03 烘焙小馆**：取番茄，先切 2.5 秒，再将切好的番茄放进烘烤台。烤 5 秒后在 7 秒内取回；烧焦可取回但只能丢弃。将烤番茄单独装盘并确认，得到 125 分菜品「烤番茄小碟」；加面包和奶酪再确认，得到 210 分菜品「烤番茄芝士吐司」。确认后要先取走成品，再交对应订单。双人可由 P1 烤、P2 取回并装盘。
-- **04 流动厨房**：八道菜、堂食。开局炉灶在右上；20 秒时出现 4 秒预告和目标落点。炉灶在三个安全位置间随机移位；占位超 3 秒则本次取消。变化只影响位置，菜、加工、烧焦时间照常保留；烘烤台固定。
-- **05 外带小站**：八道菜均可堂食或外带，烤番茄菜先使用固定烘烤台再装盘。堂食单直接送堂食口；纸袋标记的单把成品放进打包台，2.5 秒后取回，再去外带口。同一道菜可能同时有两种单；试着交换出餐口，确认拒绝时不扣菜、不加分。打包不需要耗材、不会烧焦、不能拆包。外带成功加 25 分，急单倍率不乘这 25 分。双人可由 P1 做菜打包、P2 取包送餐。
-- **音效**：出餐 Retro Coin 3，一/二星 Level Passed，三星 Victory Fanfare，零星沿用失败音。结算不播背景音乐；在短曲结束前点击「重新开始」或「主菜单」，旧曲应停止。作者与许可见 [音频来源](resources/assets/audio/LICENSE.txt)。
-- **04 人工验收**：从鸡蛋架取鸡蛋，走到炉灶按 E 放入、F 开火。可在 20 秒附近开火，确认切换后新炉灶仍有同一份菜；煎蛋取出后交堂食。下次预警时站进标记，观察等待，再让开；另一次一直占到取消。双人用 P2 占位或到新炉灶按 J 取菜。切好的番茄去固定烘烤台，烤好取出、装盘、交付。暂停后确认时间不走，重开确认炉灶回右上。
-- **暂停/重开**：烘烤或打包途中按 Esc，确认加工和订单同步冻结；继续后从原进度恢复。重开后检查工位、两人库存和分数清空。
-
-On the reference VS2026 installation, a Debug `C1902` PDB manager mismatch
-was observed. The game target uses `/Z7` so source breakpoints remain
-available without changing the installed toolchain. Other VS installations
-may not need this workaround.
-
-## 关卡编辑器
-
-主菜单选择 **关卡编辑器**，可新建静态厨房，或用 **示例厨房** 快速试玩。左键放置、右键删除；工位占 2×2 格。选择菜谱预设、时间、目标、单双人和订单数后可用左右箭头换曲、点击试听，音乐随存档和试玩重开保留。配置完成后可检查、保存到五个槽位、载入，再进入正式玩法。试玩可从暂停或结算返回编辑器，保留原图和参数。详见[编辑器使用说明](docs/LEVEL_EDITOR.md)。
-
-## 交付与课程材料
-
-完整包带可运行版与可重建源码；轻量包仅供阅读，不带引擎和音频。主菜单、选关及编辑器未试听时播放 Baking Time；其余关卡和自定义配置保持原曲目。
-
-[课程要求及 Git 集成](docs/COURSE_AND_GIT.md) · [功能证据](docs/FEATURE_EVIDENCE.md) · [AI 辅助索引](docs/AI_ASSISTANCE.md) · [素材许可](docs/art/ASSET_CREDITS.md)
-
-## Collaboration workflow
-
-- `main` must remain buildable.
-- Create short branches named `feature/<topic>`, `fix/<topic>`, or
-  `docs/<topic>`.
-- Each teammate must configure their own Git user name and email.
-- Commit examples: `feat(order): add independent timer`,
-  `test(recipe): cover burned ingredient transition`.
-- Merge only after the relevant Debug build and tests pass.
-- Do not commit `build/`, `.vs/`, `dist/`, logs, or downloaded archives.
-- Do not edit files under `external/cocos2d-x` as part of normal gameplay work.
-
-Large original audio or art files may use Git LFS. Small runtime PNG files do
-not need LFS by default.
-
-## Project scope
-
-The single-player restaurant loop is the required baseline. Gameplay rules go
-under `src/gameplay`, while reusable state machines and data models stay in
-`src/core` so they can be tested without graphics.
-
-Optional LAN cooperation is deliberately disabled:
-
-```powershell
-cmake --preset vs2026 -DRESTAURANT_ENABLE_NETWORKING=ON
-```
-
-This switch reserves a compile-time boundary only. It does not yet add a
-network library or claim that multiplayer works. If the team later chooses
-the bonus feature, network transport belongs under `src/network`; game rules
-must remain independent from sockets and serialization.
+详见[第三方组件说明](docs/third-party/README.md)、[美术与字体署名](docs/art/ASSET_CREDITS.md)及[音频署名和许可](resources/assets/audio/LICENSE.txt)。
