@@ -6,7 +6,7 @@
 
 ## 下载与快速开始
 
-1. 打开 [GitHub 正式发行页](https://github.com/Almondhhh/Take-it-Easy/releases/tag/course-final)，下载 **Assets（附件）** 中的完整项目 ZIP。GitHub 自动生成的「Source code」压缩包不是可运行版，也不包含子模块的内容。
+1. 打开 [Release 轻松小厨 Take It Easy V2.4 修订版 ·杏仁啊/放轻松](https://github.com/Almondhhh/Take-it-Easy/releases/tag/v2.4-revision)，下载 **Assets（附件）** 中的完整项目包 `TakeItEasy-V2.4-Revision-Full.zip`。GitHub 自动生成的「Source code」压缩包不是可运行版，也不包含子模块的内容。
 2. 完整解压，打开 `Windows_可运行版`，双击 `TakeItEasy.exe`。请把 EXE、DLL 和 `Resources` 留在同一目录。也可运行同一完整包内的 Windows 单文件版。
 3. 第一次玩可先选 **新手教学**，练习制作沙拉和煎蛋；直接游玩则选 **开始游戏 → 单人或双人 → 关卡**。
 
