@@ -56,7 +56,6 @@ private:
     void leaveOrderCard(const PresentationEvent& event);
     void updateTargetPrompt(int index);
     void refreshTutorial();
-    void tutorialAction(PresentationAction action, int stationId, bool applied);
     void runTutorialSmoke();
     void runB2Smoke(const std::string& view);
     void runCoopSmoke(const std::string& view);
@@ -77,13 +76,13 @@ private:
     bool cooperative_ = false;
     bool paused_ = false, debug_ = false;
     enum class TutorialStep { Move, PickTomato, SwitchSlot, SelectTomato, PutTomatoOnBoard,
-        WaitTomato, TakeTomato, PlateTomato, PickLettuce, PutLettuceOnBoard,
-        WaitLettuce, TakeLettuce, PlateLettuce, ConfirmCold, TakeCold, ServeCold,
+        WaitCut, TakeCut, PlateTomato, PickLettuce, PutLettuceOnBoard,
+        PlateLettuce, ConfirmCold, TakeCold, ServeCold,
         PickEgg, SelectEgg, PutEggOnStove, ConfirmHot, WaitHot, TakeHot,
         TakeBurned, TrashBurned, ServeHot, Done };
     TutorialStep tutorialStep_ = TutorialStep::Move;
     int tutorialStartSlot_ = 0;
-    bool tutorialUsedNumber_ = false;
+    bool tutorialSwitched_ = false;
     cocos2d::Vec2 tutorialStartPosition_;
     cocos2d::Label* tutorialLabel_ = nullptr;
     cocos2d::Label* tutorialHintLabel_ = nullptr;
@@ -142,6 +141,7 @@ private:
         cocos2d::Label* timer = nullptr;
         cocos2d::DrawNode* decoration = nullptr;
         OrderViewData order;
+        bool roomy = false;
         int slot = 0;
         float age = 0;
     };

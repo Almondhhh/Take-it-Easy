@@ -8,7 +8,7 @@ import sys
 from PIL import ImageGrab
 
 ROOT = Path(__file__).resolve().parents[2]
-EXE = Path(os.environ.get("RESTAURANT_EXE", ROOT / "build/vs2026-win32/bin/TimedRestaurantV29/Release/TakeItEasy.exe"))
+EXE = Path(os.environ.get("RESTAURANT_EXE", ROOT / "build/vs2026-win32/bin/TakeItEasy/Release/TakeItEasy.exe"))
 OUT = ROOT / "docs/acceptance"
 OUT.mkdir(parents=True, exist_ok=True)
 SOURCE = Path(os.environ["LOCALAPPDATA"]) / "TakeItEasy"
@@ -20,7 +20,7 @@ class Rect(ctypes.Structure):
     _fields_ = [("left",ctypes.c_long),("top",ctypes.c_long),("right",ctypes.c_long),("bottom",ctypes.c_long)]
 
 def game_window():
-    h = user.FindWindowW(None,"轻松小厨 | Take it Easy")
+    h = user.FindWindowW(None,"轻松小厨（Take It Easy）")
     if not h: raise RuntimeError("Window not found")
     rect, point = Rect(), Point(0,0)
     user.GetClientRect(h,ctypes.byref(rect))
@@ -71,7 +71,7 @@ process = subprocess.Popen([str(EXE)],cwd=EXE.parent)
 try:
     # 单文件交付版首次运行需要在临时目录解压资源，等待真正的游戏窗口。
     for _ in range(100):
-        if user.FindWindowW(None,"轻松小厨 | Take it Easy"):
+        if user.FindWindowW(None,"轻松小厨（Take It Easy）"):
             break
         if process.poll() is not None:
             raise RuntimeError("Game process exited before opening a window")
@@ -79,16 +79,17 @@ try:
     else:
         raise TimeoutError("Game window did not appear within 20 seconds")
     time.sleep(1.0)  # 等待 Cocos 完成菜单场景初始化。
-    click_design(640,378)
+    click_design(640,391)
+    click_design(640,388)  # 选择单人模式后再进入关卡。
     if "--island" in sys.argv:
-        click_design(950,353)
+        click_design(640,468)
         shot(0,"island_before.png")
         key(0x57,2.0)  # 从出生点朝岛台持续前进
         shot(1,"island_after.png")
         key(0x72)
         shot(2,"island_collision_debug.png")
     elif "--v21-switch" in sys.argv:
-        click_design(330,353)
+        click_design(248,468)
         key(0x57,1.3)
         key(0x41,1.8)
         key(0x45)
@@ -98,7 +99,7 @@ try:
         key(0x25)  # 左方向键：恢复番茄格。
         shot(2,"v21_input_switch_back.png")
     elif "--v22-digits" in sys.argv:
-        click_design(330,353)
+        click_design(248,468)
         key(0x57,1.3)
         key(0x41,1.8)
         key(0x45)
@@ -109,28 +110,28 @@ try:
         key(0x31)
         shot(10,"v22_keyboard_back_to_slot1.png")
     elif "--v22-order-hover" in sys.argv:
-        click_design(330,353)
+        click_design(248,468)
         move_design(968,395)
         shot(0,"v22_order_hover.png")
     elif "--hover-serving" in sys.argv:
-        click_design(330,353)
+        click_design(248,468)
         move_design(790,270)
         shot(0,"ui_serving_hover.png")
     elif "--hover" in sys.argv:
-        click_design(330,353)
+        click_design(248,468)
         move_design(143,551)  # 第一关番茄架对象矩形中央
         shot(0,"input_hover_on.png")
         move_design(640,400)
         shot(1,"input_hover_off.png")
     elif "--interact" in sys.argv:
-        click_design(330,353)
+        click_design(248,468)
         key(0x57,1.6)  # W
         key(0x41,2.2)  # A，沿架子前方走向番茄架
         shot(0,"input_interact_e.png")
         key(0x45)  # E
         shot(1,"input_interact_feedback.png")
     else:
-        click_design(330,353)
+        click_design(248,468)
         shot(0,"input_before_move.png")
         key(0x44,.6)  # D
         shot(1,"input_after_move.png")

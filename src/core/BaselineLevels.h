@@ -24,11 +24,11 @@ struct FormalLevel {
 };
 
 inline constexpr std::array<FormalLevel,5> formalLevels{{
-    {openingDayId,"maps/level_01_opening_day.tmx","01  开张日","★☆☆☆☆","基础烹饪 · 轻松入门",KitchenMusic::BakingTime},
-    {lunchRushId,"maps/level_02_lunch_rush.tmx","02  午间高峰","★★☆☆☆","多单经营 · 限时挑战",KitchenMusic::Cute},
-    {bakeryId,"maps/level_03_bakery.tmx","03  烘焙小馆","★★★☆☆","切配 · 烘烤 · 装盘",KitchenMusic::CoffeeJazz},
-    {movingKitchenId,"maps/level_04_moving_kitchen.tmx","04  流动厨房","★★★★☆","随机工位 · 烘烤挑战",KitchenMusic::Summer},
-    {takeawayId,"maps/level_05_takeaway.tmx","05  外带小站","★★★★☆","烘烤 · 打包 · 外带",KitchenMusic::Summer}
+    {openingDayId,"maps/level_01_opening_day.tmx","01  开张日","★☆☆☆☆","基础烹饪入门",KitchenMusic::BakingTime},
+    {lunchRushId,"maps/level_02_lunch_rush.tmx","02  午间高峰","★★☆☆☆","多单限时挑战",KitchenMusic::Cute},
+    {bakeryId,"maps/level_03_bakery.tmx","03  烘焙小馆","★★★☆☆","切配、烘烤与装盘",KitchenMusic::CoffeeJazz},
+    {movingKitchenId,"maps/level_04_moving_kitchen.tmx","04  流动厨房","★★★★☆","移动炉灶挑战",KitchenMusic::Summer},
+    {takeawayId,"maps/level_05_takeaway.tmx","05  外带小站","★★★★☆","烘烤与外带打包",KitchenMusic::Summer}
 }};
 
 inline constexpr const char* baselineLevelId(int level)

@@ -6,7 +6,7 @@ import sys
 import time
 
 root = Path(__file__).resolve().parents[2]
-exe = root / "build/vs2026-win32/bin/TimedRestaurantV29/Release/TakeItEasy.exe"
+exe = root / "build/vs2026-win32/bin/TakeItEasy/Release/TakeItEasy.exe"
 out = root / "docs/acceptance"
 out.mkdir(parents=True, exist_ok=True)
 views = sys.argv[1:] or ("menu", "tutorial", "help", "pause", "level1", "level2", "v23_dish_3")

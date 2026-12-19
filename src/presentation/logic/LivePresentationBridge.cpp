@@ -54,10 +54,10 @@ std::string ingredientName(const Ingredient& ingredient) {
     const char* state = "";
     switch (ingredient.state) {
     case IngredientState::Raw: state = "生"; break;
-    case IngredientState::Chopped: state = "切好"; break;
+    case IngredientState::Chopped: state = "切好的"; break;
     case IngredientState::Cooked: state = "熟"; break;
     case IngredientState::Burned: state = "烧焦"; break;
-    case IngredientState::Baked: state = "烤好"; break;
+    case IngredientState::Baked: state = "烤好的"; break;
     }
     if (ingredient.type == IngredientType::Milk || ingredient.type == IngredientType::Bread || ingredient.type == IngredientType::Cheese)
         return ingredientName(ingredient.type);
@@ -78,7 +78,7 @@ std::string itemName(const Item& item) {
     if (const auto* ingredient = std::get_if<Ingredient>(&item)) return ingredientName(*ingredient);
     if (const auto* burned = std::get_if<BurnedDish>(&item)) return "烧焦的" + dishName(burned->recipeId);
     const auto& dish = std::get<Dish>(item);
-    return (dish.packaging == PackagingState::Packed ? "已打包 · " : "") + dishName(dish.recipeId);
+    return (dish.packaging == PackagingState::Packed ? "已打包的" : "") + dishName(dish.recipeId);
 }
 std::string failureMessage(const PresentationFeedback& feedback, const ActionResult& result,
                            const StationViewData* station) {
@@ -141,31 +141,31 @@ PresentationEvent presentEvent(const GameEvent& event) {
             view.type = PresentationEventType::ProcessingFinished;
             view.stationId = source.stationId;
             view.itemId = itemId(source.ingredient);
-            view.message = ingredientName(source.ingredient) + " · 可以取走";
+            view.message = ingredientName(source.ingredient) + "可以取走了";
         } else if constexpr (std::is_same_v<Event, IngredientBurned>) {
             view.type = PresentationEventType::IngredientBurned;
             view.stationId = source.stationId;
             const Ingredient item{source.ingredientType, IngredientState::Burned};
             view.itemId = itemId(item);
-            view.message = ingredientName(item) + " · 请丢弃";
+            view.message = ingredientName(item) + "，请丢弃";
         } else if constexpr (std::is_same_v<Event, DishCookingFinished> || std::is_same_v<Event, DishBurned>) {
             view.stationId = source.stationId;
             view.recipeId = source.recipeId;
             if constexpr (std::is_same_v<Event, DishBurned>) {
                 view.type = PresentationEventType::DishBurned;
                 view.itemId = itemId(BurnedDish{source.recipeId});
-                view.message = dishName(source.recipeId) + "已烧焦 · 按 E 取走后丢弃";
+                view.message = dishName(source.recipeId) + "已烧焦，请取走后丢弃";
             } else {
                 view.type = PresentationEventType::DishCookingFinished;
                 view.itemId = itemId(Dish{source.recipeId});
-                view.message = dishName(source.recipeId) + "已完成 · 请及时取走";
+                view.message = dishName(source.recipeId) + "已做好，请及时取走";
             }
         } else if constexpr (std::is_same_v<Event, PackagingFinished>) {
             view.type = PresentationEventType::PackagingFinished;
             view.stationId = source.stationId;
             view.recipeId = source.dish.recipeId;
             view.itemId = itemId(source.dish);
-            view.message = "打包完成 · " + dishName(view.recipeId) + " · 可以取走";
+            view.message = dishName(view.recipeId) + "已打包，可以取走了";
         } else if constexpr (std::is_same_v<Event, OrderExpired> || std::is_same_v<Event, OrderDelivered>) {
             view.orderId = source.orderId;
             view.recipeId = source.recipeId;
@@ -175,7 +175,7 @@ PresentationEvent presentEvent(const GameEvent& event) {
             const bool takeaway = source.fulfillment == FulfillmentType::Takeaway;
             if constexpr (std::is_same_v<Event, OrderExpired>) {
                 view.type = PresentationEventType::OrderExpired;
-                view.message = std::string(takeaway ? "外带超时 · " : "订单超时 · ") + dishName(source.recipeId);
+                view.message = std::string(takeaway ? "外带超时：" : "订单超时：") + dishName(source.recipeId);
             } else {
                 view.type = PresentationEventType::OrderDelivered;
                 view.stationId = source.stationId;
@@ -188,7 +188,7 @@ PresentationEvent presentEvent(const GameEvent& event) {
                 view.comboCount = source.comboCount;
                 view.scoreDelta = source.scoreDelta;
                 view.scoreTotalAfter = source.scoreTotalAfter;
-                view.message = std::string(takeaway ? "外带交付 · " : "交付成功 · ") + dishName(source.recipeId) +
+                view.message = std::string(takeaway ? "已交付外带餐 " : "已交付") + dishName(source.recipeId) +
                     " +" + std::to_string(source.scoreDelta) + " 分";
             }
         } else {
@@ -296,7 +296,7 @@ void LivePresentationBridge::refresh() {
         view.remaining = order.remainingSeconds;
         view.duration = order.initialSeconds;
         const bool takeaway = order.fulfillment == FulfillmentType::Takeaway;
-        view.status = takeaway ? (order.isRush ? "外带 · 急单" : "外带") : (order.isRush ? "急单" : "待完成");
+        view.status = takeaway ? (order.isRush ? "外带急单" : "外带") : (order.isRush ? "急单" : "待完成");
         view.isRush = order.isRush;
         for (const auto& requirement : order.requirements) {
             OrderIngredientView ingredientView;
@@ -336,6 +336,8 @@ void LivePresentationBridge::refresh() {
             view.item = itemName(*dish);
             view.itemId = ::game::core::itemId(*dish);
         }
+        for (const auto& ingredient : station.plateContents)
+            view.ingredientIds.push_back(::game::core::itemId(ingredient));
         if (!station.plateContents.empty() && !station.readyDish) {
             view.item = view.type == StationType::CookingStove ? "锅中 " : "盘中 ";
             for (const auto& ingredient : station.plateContents) view.item += ingredientName(ingredient) + " ";
@@ -413,21 +415,21 @@ PresentationFeedback LivePresentationBridge::presentFeedback(PresentationAction 
             [stationId](const StationViewData& view) { return view.stationId == stationId; });
         feedback.message = failureMessage(feedback, result, station == state_.stations.end() ? nullptr : &*station);
     } else if (feedback.applied && result.candidateRecipeId && action == PresentationAction::Interact) {
-        feedback.message = result.noActiveOrderForRecipe ? "暂无对应外带单 · 已开始提前打包" :
+        feedback.message = result.noActiveOrderForRecipe ? "暂无对应外带单，已开始打包" :
             "已开始打包" + dishName(feedback.candidateRecipeId);
     } else if (result.noActiveOrderForRecipe) {
         feedback.message = "当前暂无" + dishName(feedback.candidateRecipeId) + "订单，可提前备菜";
     } else if (feedback.applied && result.candidateRecipeId) {
         feedback.message = action == PresentationAction::ConfirmStove ?
             "已开始加热" + dishName(feedback.candidateRecipeId) :
-            dishName(feedback.candidateRecipeId) + "已装盘 · 按 E 取走";
+            dishName(feedback.candidateRecipeId) + "已装盘，按 E 取走";
     } else if (feedback.applied && result.item) {
         const auto name = itemName(*result.item);
         if (action == PresentationAction::UndoPlate || action == PresentationAction::UndoStove) {
             feedback.message = "已撤回" + name + "×1";
         } else if (feedback.receivedSlot) {
-            feedback.message = feedback.itemId.rfind("BURNT_", 0) == 0 ? "已取走烧焦菜，请到垃圾桶丢弃" :
-                "已获得" + name + "×1 · 第 " + std::to_string(*feedback.receivedSlot + 1) + " 格";
+            feedback.message = feedback.itemId.rfind("BURNT_", 0) == 0 ? "已取走烧焦的菜，请丢进垃圾桶" :
+                "已获得" + name + "×1，放入第 " + std::to_string(*feedback.receivedSlot + 1) + " 格";
         } else {
             feedback.message = "已丢弃" + name + "×1";
         }

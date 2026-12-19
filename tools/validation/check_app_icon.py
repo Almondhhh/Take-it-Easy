@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 
 root = Path(__file__).resolve().parents[2]
-exe = root / "build/vs2026-win32/bin/TimedRestaurantV29/Release/TakeItEasy.exe"
+exe = root / "build/vs2026-win32/bin/TakeItEasy/Release/TakeItEasy.exe"
 shell = ctypes.windll.shell32
 shell.ExtractIconExW.restype = ctypes.c_uint
 trace = exe.parent / "smoke-trace.txt"

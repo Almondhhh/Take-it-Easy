@@ -6,10 +6,10 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-EXE = Path(os.environ.get('RESTAURANT_EXE', ROOT / 'build/vs2026-win32/bin/TimedRestaurantV29/Release/TakeItEasy.exe'))
-OUT = ROOT / 'docs/acceptance'
+EXE = Path(os.environ.get('RESTAURANT_EXE', ROOT / 'build/vs2026-win32/bin/TakeItEasy/Release/TakeItEasy.exe'))
+OUT = Path(os.environ.get('RESTAURANT_CAPTURE_OUT', ROOT / 'docs/acceptance'))
 OUT.mkdir(parents=True, exist_ok=True)
-CAPTURE = Path(os.environ['LOCALAPPDATA']) / 'TakeItEasy'
+CAPTURE = Path(os.environ.get('RESTAURANT_SMOKE_WRITABLE', Path(os.environ['LOCALAPPDATA']) / 'TakeItEasy'))
 user = ctypes.windll.user32
 user.SetProcessDPIAware()
 
@@ -19,7 +19,7 @@ class Rect(ctypes.Structure):
     _fields_ = [('left',ctypes.c_long),('top',ctypes.c_long),('right',ctypes.c_long),('bottom',ctypes.c_long)]
 
 def window():
-    handle = user.FindWindowW(None,'轻松小厨 | Take it Easy')
+    handle = user.FindWindowW(None,'轻松小厨（Take It Easy）')
     if not handle: raise RuntimeError('Game window did not appear')
     bounds, origin = Rect(), Point(0,0)
     user.GetClientRect(handle,ctypes.byref(bounds))
@@ -65,21 +65,35 @@ def key(vk):
 process=subprocess.Popen([str(EXE)],cwd=EXE.parent)
 try:
     for _ in range(100):
-        if user.FindWindowW(None,'轻松小厨 | Take it Easy'):break
+        if user.FindWindowW(None,'轻松小厨（Take It Easy）'):break
         if process.poll() is not None:raise RuntimeError('Game exited before window appeared')
         time.sleep(.2)
     else:raise TimeoutError('Game window did not appear in 20 seconds')
-    time.sleep(.8)
+    time.sleep(2.5)  # 窗口先于场景出现，等首帧和按键监听初始化。
     shot('ui_window_default.png')
-    move(640,385)
+    # 在同一游戏进程走完教学、暂停、继续、跳过和返回主菜单，避免重启导致窗口焦点丢失。
+    click(640,315)
+    shot('ui_tutorial_entry.png')
+    # 暂停时点击跳过按钮所在的位置，仍应停留在暂停页。继续后再真正跳过。
+    key(0x1B)
+    click(765,678)
+    shot('ui_tutorial_pause_blocked.png')
+    click(640,461)
+    shot('ui_tutorial_resumed.png')
+    click(765,678)
+    shot('ui_tutorial_skipped.png')
+    key(0x1B)
+    click(640,169)
+    move(640,391)
     shot('ui_menu_hover.png')
-    handle,p=move(640,385)
+    handle,p=move(640,391)
     user.PostMessageW(handle,0x0201,1,p)
     shot('ui_menu_pressed.png')
     user.PostMessageW(handle,0x0202,0,p)
     time.sleep(.4)
+    click(640,388)  # 单人模式
     shot('ui_select.png')
-    click(330,353)
+    click(248,468)
     shot('ui_game_default.png')
     key(0x44)  # D：检查新头像跟随真实玩家移动。
     shot('ui_game_after_move.png')
@@ -88,7 +102,7 @@ try:
     click(640,160)
     click(1225,685)
     shot('ui_pause.png')
-    click(640,445)
+    click(640,461)
     handle,*_=window()
     user.SetWindowPos(handle,None,90,75,1420,860,0x0004)
     time.sleep(.8);shot('ui_game_resized.png')
@@ -97,21 +111,3 @@ try:
 finally:
     if process.poll() is None:process.terminate()
     process.wait(timeout=5)
-
-# 独立入口在真实窗口中点击，验证教学可跳过。
-for route in ('skip',):
-    process=subprocess.Popen([str(EXE)],cwd=EXE.parent)
-    try:
-        for _ in range(100):
-            if user.FindWindowW(None,'轻松小厨 | Take it Easy'):break
-            if process.poll() is not None:raise RuntimeError('Game exited before tutorial navigation')
-            time.sleep(.2)
-        else:raise TimeoutError('Game window did not appear')
-        time.sleep(.8)
-        click(640,275)
-        shot('ui_tutorial_entry.png')
-        click(795,666)
-        shot('ui_tutorial_skipped.png')
-    finally:
-        if process.poll() is None:process.terminate()
-        process.wait(timeout=5)

@@ -100,7 +100,7 @@ bool LevelEditorScene::init() {
     if (!Scene::init()) return false;
     box(this,{0,0,1280,720},cream);
     labelAt(this,"关卡编辑器",34,{640,660});
-    labelAt(this,"左键放置 · 右键删除 · 工位占 2×2 格",19,{599,630});
+    labelAt(this,"左键放置，右键删除。工位占 2×2 格",19,{599,630});
     box(this,{13,118,205,490},{.90F,.82F,.67F,1});
     box(this,{975,118,292,490},{.90F,.82F,.67F,1});
 
