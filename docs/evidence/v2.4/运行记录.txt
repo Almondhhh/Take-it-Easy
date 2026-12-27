@@ -1,0 +1,74 @@
+b5_coop
+  B5 bake PASS
+  capture success
+
+b63_rush_min
+  B63 order variants PASS
+  capture success
+
+b6_coop
+  B6 takeaway PASS
+  capture success
+
+b6_trash
+  B6 trash PASS
+  capture success
+
+b7_safety
+  B7 target occupied by P2, pause and ready PASS
+  B7 ready moved, stale command rejected, inventory unchanged PASS
+  B7 burned moved and retrievable by P2 PASS
+  capture success
+
+b7_warning
+  B7 warning PASS
+  capture success
+
+b8_return
+  B8 saved, reloaded and validated PASS
+  B8 solo delivered; score=100; stars=3 PASS
+  B41 result score=100 target=100 stars=3 reached=1 gap=0
+  B8 returned with saved draft PASS
+  capture success
+
+help
+  capture success
+
+level1
+  capture success
+
+level2
+  capture success
+
+pause
+  capture success
+
+tutorial_cold_take
+  capture success
+
+tutorial_flow_burn
+  PASS completed=2 remaining=150 initial=150 expired=0 coldPending=1 coldDelivered=1 coldDishOne=1 nearServing=1 eggOrderOne=1 hotDishOne=1 plateHint=1 stoveHint=1 step=23
+
+tutorial_hot_ready
+  capture success
+
+tutorial_hot_served
+  capture success
+  PASS completed=2 remaining=150 initial=150 expired=0 coldPending=1 coldDelivered=1 coldDishOne=1 nearServing=1 eggOrderOne=1 hotDishOne=1 plateHint=1 stoveHint=1 step=23
+
+tutorial_mushroom
+  tutorial mushroom PASS
+  capture success
+
+tutorial_undo_flow
+  undo plate PASS
+  undo stove PASS
+  PASS completed=2 remaining=150 initial=150 expired=0 coldPending=1 coldDelivered=1 coldDishOne=1 nearServing=1 eggOrderOne=1 hotDishOne=1 plateHint=1 stoveHint=1 step=23
+
+ui_loss
+  B41 result score=0 target=500 stars=0 reached=0 gap=1
+  capture success
+
+ui_win
+  B41 result score=670 target=500 stars=3 reached=1 gap=0
+  capture success

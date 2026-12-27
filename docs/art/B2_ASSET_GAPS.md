@@ -76,7 +76,7 @@
 - 三星 `victory_3star.wav` ← `jingles_STEEL07.ogg`（1.555 s、约 −9.2 dB）。
 - 零星仍为 `fail.wav` ← `jingles_STEEL12.ogg`，未重转。
 
-已测完整 Music Jingles 包 85 个可用音轨，最长约 1.758 s，没有 2.5–4 s 原曲；选较长的原装拨弦/钢制打击类短曲，不循环拼接或假称已试听。候选：[Steel03](../../build/b4-audio-audition/jingles_STEEL03.wav)、[Steel07](../../build/b4-audio-audition/jingles_STEEL07.wav)、[Pizzi07](../../build/b4-audio-audition/jingles_PIZZI07.wav)。被替换的两个旧 WAV 保留在 [旧音效备份](../../build/stage-backups/20261213-183242/old-B4-audio/)。
+已测完整 Music Jingles 包 85 个可用音轨，最长约 1.758 s，没有 2.5–4 s 原曲；选较长的原装拨弦/钢制打击类短曲，不循环拼接或假称已试听。候选：Steel03（记录路径 `../../build/b4-audio-audition/jingles_STEEL03.wav`）、Steel07（记录路径 `../../build/b4-audio-audition/jingles_STEEL07.wav`）、Pizzi07（记录路径 `../../build/b4-audio-audition/jingles_PIZZI07.wav`）。被替换的两个旧 WAV 保留在 旧音效备份（记录路径 `../../build/stage-backups/20261213-183242/old-B4-audio/`）。
 
 原候选素材移至 `D:/TakeItEasy_Backup/audio_candidates`。源码运行、CMake 资源同步和 Release 打包仅访问正式 `resources/`；候选目录只供离线生成工具使用。以后如需再转指定两类短曲，使用 `python tools/art/import-kenney-sfx.py --victory --candidates D:/TakeItEasy_Backup/audio_candidates`。
 
@@ -86,7 +86,7 @@
 - 一/二星：[Level Passed](https://pixabay.com/sound-effects/film-special-effects-level-passed-143039/)，Universfield，`success.mp3` → `success.wav`，2.064 秒。
 - 三星：[Victory Fanfare](https://pixabay.com/sound-effects/musical-victory-fanfare-152480/)，Universfield，`victory_3star.mp3` → `victory_3star.wav`，3.814 秒。
 
-三份均齐备，使用 [Pixabay Content License](https://pixabay.com/service/license-summary/)（不是 CC0）。复用本机 FFmpeg，`-vn -ac 1 -ar 44100 -c:a pcm_s16le`，保留全长，不循环。零星、其他 SFX 和三首音乐未变。原 MP3 保留在用户候选目录，另将 MP3 和替换前 WAV 一起存入 [备份目录](../../build/stage-backups/b41-audio-originals/)，不随游戏分发。正式资源使用 [音频许可证与署名](../../resources/assets/audio/LICENSE.txt)。
+三份均齐备，使用 [Pixabay Content License](https://pixabay.com/service/license-summary/)（不是 CC0）。复用本机 FFmpeg，`-vn -ac 1 -ar 44100 -c:a pcm_s16le`，保留全长，不循环。零星、其他 SFX 和三首音乐未变。原 MP3 保留在用户候选目录，另将 MP3 和替换前 WAV 一起存入 备份目录（记录路径 `../../build/stage-backups/b41-audio-originals/`），不随游戏分发。正式资源使用 [音频许可证与署名](../../resources/assets/audio/LICENSE.txt)。
 
 ## B6.2 补充 · 扩展关背景音乐
 

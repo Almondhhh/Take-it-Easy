@@ -26,10 +26,10 @@
 
 ## 实际窗口与画面
 
-- [第一关](acceptance/v22_level1.png)、[第二关](acceptance/v22_level2.png)：真实 Release 游戏窗口的 Cocos GPU 截图，两关均可启动。
-- [九格第 9 格](acceptance/v22_keyboard_slot9.png) 和 [切回第 1 格](acceptance/v22_keyboard_back_to_slot1.png)：在窗口中实际发送 1–9 键；`docs/acceptance/v22_keyboard_slot1.png` 至 `v22_keyboard_slot9.png` 留有逐格截图。切回第 1 格时番茄重新出现在角色手上。拾取番茄使用实际 E 键。
-- [控制器驱动的背包状态](acceptance/v22_v22_inventory.png)：番茄、蘑菇、鸡蛋与番茄第二件均通过正式表现桥提交给控制器，显示同 ID 堆叠。
-- [订单原料状态悬浮](acceptance/v22_order_hover.png)、[切配进度](acceptance/v22_v21_progress.png)、[加热进度](acceptance/v22_v21_heat.png)、[烧焦风险](acceptance/v22_v21_risk.png)、[烧焦效果](acceptance/v22_v21_burn.png)：均由运行中的游戏场景和真实控制器状态导出，而非静态 UI 合成。
+- 第一关（记录路径 `acceptance/v22_level1.png`）、第二关（记录路径 `acceptance/v22_level2.png`）：真实 Release 游戏窗口的 Cocos GPU 截图，两关均可启动。
+- 九格第 9 格（记录路径 `acceptance/v22_keyboard_slot9.png`） 和 切回第 1 格（记录路径 `acceptance/v22_keyboard_back_to_slot1.png`）：在窗口中实际发送 1–9 键；`docs/acceptance/v22_keyboard_slot1.png` 至 `v22_keyboard_slot9.png` 留有逐格截图。切回第 1 格时番茄重新出现在角色手上。拾取番茄使用实际 E 键。
+- 控制器驱动的背包状态（记录路径 `acceptance/v22_v22_inventory.png`）：番茄、蘑菇、鸡蛋与番茄第二件均通过正式表现桥提交给控制器，显示同 ID 堆叠。
+- 订单原料状态悬浮（记录路径 `acceptance/v22_order_hover.png`）、切配进度（记录路径 `acceptance/v22_v21_progress.png`）、加热进度（记录路径 `acceptance/v22_v21_heat.png`）、烧焦风险（记录路径 `acceptance/v22_v21_risk.png`）、烧焦效果（记录路径 `acceptance/v22_v21_burn.png`）：均由运行中的游戏场景和真实控制器状态导出，而非静态 UI 合成。
 
 ## 复现
 

@@ -1,0 +1,9 @@
+level_01_opening_day : TMX/TSX/GID/image OK
+level_02_lunch_rush : TMX/TSX/GID/image OK
+level_03_bakery : TMX/TSX/GID/image OK
+level_04_moving_kitchen : TMX/TSX/GID/image OK
+level_05_takeaway : TMX/TSX/GID/image OK
+level_05 : trash (672,140) reachable from (352,352)
+level_05 : radius-9 BFS from (352,352) reaches oven at (608,192); visited 6671 positions
+level_05 : trash (672,140) reachable from (400,352)
+level_05 : radius-9 BFS from (400,352) reaches oven at (608,192); visited 6671 positions

@@ -43,13 +43,13 @@
 
 ### B6.2 外带工位
 
-[打包台和外带口](../../resources/assets/selected/expansion/) 分别复用项目自制的切菜板与堂食口底座；纸袋、贴纸与箭头为本项目像素图案（AI 辅助），无新增第三方素材。[前后对比](b62-counter-comparison.png) · [Pillow 生成脚本](../../tools/art/b62-takeaway-counters.py) · [旧素材](../../build/stage-backups/b62-originals/)。
+[打包台和外带口](../../resources/assets/selected/expansion/) 分别复用项目自制的切菜板与堂食口底座；纸袋、贴纸与箭头为本项目像素图案（AI 辅助），无新增第三方素材。[前后对比](b62-counter-comparison.png) · [Pillow 生成脚本](../../tools/art/b62-takeaway-counters.py) · 旧素材（记录路径 `../../build/stage-backups/b62-originals/`）。
 
 从工程根目录运行 `python tools/art/b62-takeaway-counters.py --comparison build/stage-backups/b62-originals docs/art/b62-counter-comparison.png` 可重生成对比图及正式素材；不加参数则只更新两个正式 PNG。
 
 ### B6.2 烘焙图标补充
 
-烘烤台直接复用原四眼炉灶框架，改用低饱和灰蓝控制面板、旋钮、指示灯与烤箱门。烤番茄、D07 米白盘和 D08 芝士吐司为项目自制像素图案（AI 辅助）；旧切片番茄、焦番茄不动。[生成脚本](../../tools/art/b62-bakery-art.py) · [旧图](../../build/stage-backups/b62-polish-originals/)。
+烘烤台直接复用原四眼炉灶框架，改用低饱和灰蓝控制面板、旋钮、指示灯与烤箱门。烤番茄、D07 米白盘和 D08 芝士吐司为项目自制像素图案（AI 辅助）；旧切片番茄、焦番茄不动。[生成脚本](../../tools/art/b62-bakery-art.py) · 旧图（记录路径 `../../build/stage-backups/b62-polish-originals/`）。
 
 ### B6.2 蘑菇芝士烘蛋（D06）
 
@@ -61,4 +61,4 @@
 
 ### B6.3 D08 吐司重绘
 
-参考 Slopbot 原面包、奶酪、番茄和汉堡的比例、描边及色板；重新绘制像素轮廓，不贴用原图像素。旧项目图留在 [D08 备份](../../build/stage-backups/b63-toast-originals/tomato_toast.png)。运行 [绘图脚本](../../tools/art/b62-bakery-art.py) 的 `--toast-only <旧PNG>` 可重生成正式 D08 和对比图；[B6.3 总览脚本](../../tools/art/b63-food-art.py) 的 `--gallery-only` 只更新八道菜总览。
+参考 Slopbot 原面包、奶酪、番茄和汉堡的比例、描边及色板；重新绘制像素轮廓，不贴用原图像素。旧项目图留在 D08 备份（记录路径 `../../build/stage-backups/b63-toast-originals/tomato_toast.png`）。运行 [绘图脚本](../../tools/art/b62-bakery-art.py) 的 `--toast-only <旧PNG>` 可重生成正式 D08 和对比图；[B6.3 总览脚本](../../tools/art/b63-food-art.py) 的 `--gallery-only` 只更新八道菜总览。

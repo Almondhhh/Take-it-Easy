@@ -1,14 +1,21 @@
-# 轻松小厨（Take It Easy）
+# 轻松小厨（Take It Easy）V2.4
 
-**同济大学 2026 年《程序设计范式》期末团队项目 · 限时餐厅**
+**同济大学 2026 年《程序设计范式》期末团队项目**
 
 在限时内按订单备料、切配、烹饪、装盘并出餐。游戏支持**单人**和**本地同屏双人**，共有七种食材、八道菜和五个正式关卡，包含新手教学、连击计分、动态炉灶、烘烤、外带订单和关卡编辑器。
 
-## 下载与快速开始
+[下载 Windows 单文件版](https://github.com/Almondhhh/Take-it-Easy/releases/download/v2.4/TakeItEasy-V2.4-Windows.exe)　[下载完整工程与运行版](https://github.com/Almondhhh/Take-it-Easy/releases/download/v2.4/TakeItEasy-V2.4-Full.zip)　[查看发行页](https://github.com/Almondhhh/Take-it-Easy/releases/tag/v2.4)
 
-1. 打开 [轻松小厨 Take It Easy](https://github.com/Almondhhh/Take-it-Easy/releases/tag/v2.4-revision)，下载 **Assets（附件）** 中的完整项目包 `TakeItEasy-V2.4-Revision-Full.zip`。GitHub 自动生成的「Source code」压缩包不是可运行版，也不包含子模块的内容。
-2. 完整解压，打开 `Windows_可运行版`，双击 `TakeItEasy.exe`。请把 EXE、DLL 和 `Resources` 留在同一目录。也可运行同一完整包内的 Windows 单文件版。
-3. 第一次玩可先选 **新手教学**，练习制作沙拉和煎蛋；直接游玩则选 **开始游戏 → 单人或双人 → 关卡**。
+**试玩**　单文件版直接运行。完整包解压后打开 `Windows_可运行版/TakeItEasy.exe`，保留旁边的 DLL 和 Resources。首次游玩建议先进入新手教学。
+
+**课程评阅**　建议下载完整包。它包含运行目录、源码、离线引擎依赖和验收记录。GitHub 自动生成的 Source code 不包含完整依赖。私有仓库需要登录有读取权限的账号。
+
+| 阅读目的 | 推荐入口 |
+| --- | --- |
+| 安装与验收 | [启动步骤、验收示例及故障排查](docs/RELEASE_NOTES.md) |
+| 面向对象设计 | [工位接口与继承](src/core/Stations.h)、[工位实现](src/core/Stations.cpp)、[对局与命令处理](src/gameplay/GameController.cpp) |
+| 规则与验证 | [菜谱和关卡](resources/data/RestaurantRules.h)、[双人测试](tests/unit/CoopTests.cpp)、[验收记录](docs/evidence/v2.4/) |
+| 分工与开发过程 | [课程与协作记录](docs/COURSE_AND_GIT.md)、[AI 辅助开发](docs/AI_ASSISTANCE.md) |
 
 ## 游戏玩法与操作
 
@@ -74,7 +81,7 @@
 ### 准备源码
 
 - **完整项目 ZIP：** 进入解压出的 `项目源码`。其中已有引擎和 Win32 依赖，不用运行子模块命令或再下载。
-- **从 Git 克隆：** 使用有仓库读取权限的 GitHub 账号。依次运行以下命令；如需复现现有正式发行，可在最后两条命令前先执行 `git switch --detach course-final`。
+- **从 Git 克隆：** 使用有仓库读取权限的 GitHub 账号。依次运行以下命令；如需复现现有正式发行，可在最后两条命令前先执行 `git switch --detach v2.4`。
 
 ```powershell
 git clone https://github.com/Almondhhh/Take-it-Easy.git
@@ -99,8 +106,8 @@ ctest --preset vs2026-release
 
 ## 测试与技术文档
 
-- [最终测试报告](docs/TEST_REPORT.md)和[原始测试证据](docs/evidence/final/)记录 Win32 Debug、Release 以及独立解包源码重建 Release，三次均为 **11/11 项 CTest 通过**。便携版解包启动、单文件版启动与退出也有记录；这些是已有验收结果，不是本次 README 编辑新跑的测试。
-- [功能核查与演示](docs/FEATURE_EVIDENCE.md) · [设计和答辩技术索引](docs/FINAL_TECHNICAL_INDEX.md) · [课程要求与 Git 协作](docs/COURSE_AND_GIT.md) · [AI 辅助开发索引](docs/AI_ASSISTANCE.md)
+- [最终测试报告](docs/TEST_REPORT.md)和[原始测试证据](docs/evidence/final/)记录 Win32 Debug、Release 以及独立解包源码重建 Release，三次均为 **11/11 项 CTest 通过**。便携版解包启动、单文件版启动与退出也有记录。另见 [V2.4 运行与回归记录](docs/evidence/v2.4/)。
+- [功能核查与演示](docs/FEATURE_EVIDENCE.md)、[设计和答辩技术索引](docs/FINAL_TECHNICAL_INDEX.md)、[课程要求与 Git 协作](docs/COURSE_AND_GIT.md)、[AI 辅助开发索引](docs/AI_ASSISTANCE.md)
 
 
 ## 第三方资源与许可

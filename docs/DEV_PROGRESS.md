@@ -60,10 +60,10 @@
 - [RestaurantScene.cpp](../src/presentation/scenes/RestaurantScene.cpp) 按页和关卡选择音乐，并将原三个切配 ID 映射到新透明像素图；只移除相应临时「切」标。[package-windows.ps1](../tools/package-windows.ps1) 增加切配图目录白名单。原玩法、CMake 工具链、B2.1-A 按钮、反馈时长和正式工位表现不变；未进入 B3 或操作 Git。
 
 ## 连续开发阶段 A · Kenney 正式音效
-- 导入十二项，保留原 CC0 许可证、波形转换脚本和音效映射；未重转正式 BGM。阶段 A 的源码、配置、文档、资源备份见 [stage-A.zip](../build/stage-backups/20261213-183242/stage-A.zip)。
+- 导入十二项，保留原 CC0 许可证、波形转换脚本和音效映射；未重转正式 BGM。阶段 A 的源码、配置、文档、资源备份见 stage-A.zip（记录路径 `../build/stage-backups/20261213-183242/stage-A.zip`）。
 
 ## 阶段 B3 · 连击与经营统计
-- ScoreManager 集中管理 12 秒有效窗、最高连击、急单与连击累计奖励及星级阈值/差额。保留先过期、后交付及原倍率计算。核心快照经桥接传给 HUD 与结算；原事件计分明细继续驱动 2.5 秒通知。[B3 源码资源备份](../build/stage-backups/20261213-183242/stage-B3.zip)。
+- ScoreManager 集中管理 12 秒有效窗、最高连击、急单与连击累计奖励及星级阈值/差额。保留先过期、后交付及原倍率计算。核心快照经桥接传给 HUD 与结算；原事件计分明细继续驱动 2.5 秒通知。B3 源码资源备份（记录路径 `../build/stage-backups/20261213-183242/stage-B3.zip`）。
 
 ## 阶段 B4 · 同屏双人及补充修正
 
@@ -73,11 +73,11 @@
 - 正式音效已完整接入。B4 仅更换出餐和成功结算，并增加三星独立音轨，[AudioManager.h](../src/presentation/audio/AudioManager.h) 根据真实星级选择声音；同一结算只触发一次，离场停止局内声音。已备份旧 WAV。选择与可试听候选见 [声音来源](art/B2_ASSET_GAPS.md)。原料“生生菜”统一为“生菜”，保留 RAW_LETTUCE 和“切好生菜”等加工名称。
 - 已核实运行、资源复制与打包无候选目录依赖；候选原件已迁移至 `D:/TakeItEasy_Backup/audio_candidates`，未覆盖备份。正式 `resources/assets/audio` 及许可证保留。
 - C++ 设计：有界场上玩家集合用 `std::array` 持有独立对象；`std::optional` 表示可选选槽命令；队列按值保存绑定目标及意图，避免延迟使用工位指针；多态工位只接收当前玩家库存引用，控制器是共享时钟的唯一拥有者。
-- [B4 稳定源码与资源备份](../build/stage-backups/20261213-183242/stage-B4.zip)。本轮未操作 Git，未进入 B5–B9。
+- B4 稳定源码与资源备份（记录路径 `../build/stage-backups/20261213-183242/stage-B4.zip`）。本轮未操作 Git，未进入 B5–B9。
 
 ## B4.1 · 正式星级、键位和单行物品栏
 
-- 开始改动前已保存 [B4 恢复点](../build/stage-backups/b41-pre-20261213-211356.zip)，不含引擎与构建缓存。保留原 B4 可执行目录。
+- 开始改动前已保存 B4 恢复点（记录路径 `../build/stage-backups/b41-pre-20261213-211356.zip`），不含引擎与构建缓存。保留原 B4 可执行目录。
 - [ScoreManager.h](../src/core/ScoreManager.h) 将正分、向上取整的半目标、完整目标定义为一/二/三星门槛；游戏中与结算均经 [GameController.cpp](../src/gameplay/GameController.cpp) 和 [LivePresentationBridge.cpp](../src/presentation/logic/LivePresentationBridge.cpp) 传播星级、目标达成与下一星差额。结果描述区分无成果、已有成果和达成三星；三星不提前结算，无第四星差额。B4 历史 640/500 一星结果保持原记录，B4.1 起该分数为三星。
 - [AppDelegate.cpp](../src/app/AppDelegate.cpp) 在 Cocos 合并 GLFW 键值前分流双人小键盘，仍转发其他事件；[RestaurantScene.cpp](../src/presentation/scenes/RestaurantScene.cpp) 用独立按下沿和既有 FIFO 处理 P2 选槽，取消 U/O，暂停/失焦一起清键。没有修改引擎源码。
 - [KitchenFeedback.h](../src/presentation/logic/KitchenFeedback.h) 根据厨房可视区域计算单行 18 格的组宽、标签和间距；P1 左橙、P2 右蓝，单人九格仍按原有居中布局。仅双人关限制 Windows 最小窗口 680×420，退出后恢复原限制。正式关无工位高亮。
@@ -86,20 +86,20 @@
 ## B4.1 收尾 · 指定出餐与结算声音
 
 - 替换三个用户指定的 WAV；其余 13 个 WAV（含三个 BGM 和零星失败音）与上一轮稳定包 SHA-256 一致。复用现有 FFmpeg、音频映射、XAudio2 和场景离场生命周期，不改声音代码和玩家设置。
-- [音效来源与许可](art/B2_ASSET_GAPS.md#b41-收尾--指定-pixabay-音效) · [原 MP3 与旧 WAV](../build/stage-backups/b41-audio-originals/) · [音效阶段恢复包](../build/stage-backups/b41-audio.zip)。
+- [音效来源与许可](art/B2_ASSET_GAPS.md#b41-收尾--指定-pixabay-音效) · 原 MP3 与旧 WAV（记录路径 `../build/stage-backups/b41-audio-originals/`） · 音效阶段恢复包（记录路径 `../build/stage-backups/b41-audio.zip`）。
 
 ## B5 · 烘焙小馆
 
 - [Stations.cpp](../src/core/Stations.cpp) 的烘烤台复用切配加工状态机；D07/D08 是新冷菜，不改旧六菜。配方、分数和关卡参数在 [RestaurantRules.h](../resources/data/RestaurantRules.h)，装盘校验按启用菜谱判断材料子集。
 - [GameTypes.h](../src/core/GameTypes.h)、[GameSnapshot.h](../src/core/GameSnapshot.h)、[GameController.cpp](../src/gameplay/GameController.cpp) 增加工序状态、烧焦视图和缺工位校验。[第三关地图](../resources/maps/level_03_bakery.tmx)、[桥接](../src/presentation/logic/LivePresentationBridge.cpp)、[正式场景](../src/presentation/scenes/RestaurantScene.cpp) 接入新工位、两种新菜、进度、提示与图标。原两图的文件未改。
-- [B5 恢复包](../build/stage-backups/b5.zip)。独立 Debug、单测、窗口验收见 [报告](TEST_REPORT.md)。
+- B5 恢复包（记录路径 `../build/stage-backups/b5.zip`）。独立 Debug、单测、窗口验收见 [报告](TEST_REPORT.md)。
 
 ## B6 · 外卖高峰
 
 - [OrderBook](../src/core/OrderBook.cpp) 把紧迫程度与堂食/外带分开；订单去重、交付和过期历史均认「菜品＋方式」。同菜双方式同局并存，外带加时和 +25 由核心规则计算。旧关保留带权券袋及随机调用顺序。
 - [Stations.cpp](../src/core/Stations.cpp) 增加单件打包台；热菜和冷菜都能打包，装包状态参与堆叠 ID。堂食与外带共用交付类，错口或过期先拒绝、不扣物、不加分。双方继续走既有同帧 FIFO、暂停和重开。
 - [第五关地图](../resources/maps/level_05_takeaway.tmx) 独立开放外带。选关、纸袋订单、包装角标、堂食口与外带口标牌接入 [正式场景](../src/presentation/scenes/RestaurantScene.cpp)；[打包清单](../tools/package-windows.ps1) 同步地图及素材。
-- [B6 源码与资源恢复包](../build/stage-backups/b6.zip)；独立运行环境与验证结果见 [测试报告](TEST_REPORT.md)。恢复包不含第三方引擎和构建缓存，应在已有 Cocos2d-x 4.0 工程副本中恢复。前两阶段 ZIP 的文档位于顶层，复原时将常规开发文档移回 `docs/`，将 `B2_ASSET_GAPS.md` 和 `ASSET_CREDITS.md` 移回 `docs/art/`。
+- B6 源码与资源恢复包（记录路径 `../build/stage-backups/b6.zip`）；独立运行环境与验证结果见 [测试报告](TEST_REPORT.md)。恢复包不含第三方引擎和构建缓存，应在已有 Cocos2d-x 4.0 工程副本中恢复。前两阶段 ZIP 的文档位于顶层，复原时将常规开发文档移回 `docs/`，将 `B2_ASSET_GAPS.md` 和 `ASSET_CREDITS.md` 移回 `docs/art/`。
 - AI 辅助改动：上述核心、配置、表现、地图／像素图，以及 [ExpansionTests.cpp](../tests/unit/ExpansionTests.cpp) 和验收文档。未操作 Git，未修改第三方引擎，未开展 B7–B9。
 
 ### B6 开发文件索引
@@ -121,21 +121,21 @@
 
 ## B6.1 · 结算与关卡展示统一
 
-- 保留 B6 源码恢复点 [b6.zip](../build/stage-backups/b6.zip) 和 [B6 独立运行版](../build/stage-B6-delivery/runtime/TakeItEasy.exe)，没有覆盖。
+- 保留 B6 源码恢复点 b6.zip（记录路径 `../build/stage-backups/b6.zip`） 和 B6 独立运行版（记录路径 `../build/stage-B6-delivery/runtime/TakeItEasy.exe`），没有覆盖。
 - [正式场景](../src/presentation/scenes/RestaurantScene.cpp) 统一四种结算文案以及单双人 2×2 选关卡片。展示 04 仍使用内部编号 3 / bakery；05 仍用内部编号 5 / takeaway-rush。03 流动厨房只预留，不提供入口。
 - [关卡配置](../resources/data/RestaurantRules.h) 将烘焙、外带目标更新为 650、750；选关与窗口测试夹具从规则读取目标，局内 HUD 和真实结算仍走原快照。更新 [阈值回归](../tests/unit/ExpansionTests.cpp)。未改地图、音乐或玩法参数。
 
 ## B6.2 · 外带工位美术统一
 
-- [素材脚本](../tools/art/b62-takeaway-counters.py) 复用切菜板、堂食出餐口的实际底座，仅改台面图案；[前后对比](art/b62-counter-comparison.png) 以相同尺寸并排展示。原 PNG 保留在 [备份](../build/stage-backups/b62-originals/)。
+- [素材脚本](../tools/art/b62-takeaway-counters.py) 复用切菜板、堂食出餐口的实际底座，仅改台面图案；[前后对比](art/b62-counter-comparison.png) 以相同尺寸并排展示。原 PNG 保留在 备份（记录路径 `../build/stage-backups/b62-originals/`）。
 - 工位 PNG 沿用原路径；第五关只统一两个美术对象的绘制尺寸，原工位定义、交互点、碰撞和出生点逐组核对不变。订单流程与帮助引用同一套工位 PNG，纸袋仍独立用于订单类型标识。未改玩法、计分及音效。
-- [B6.1 恢复包](../build/stage-backups/b61.zip) · [B6.2 恢复包](../build/stage-backups/b62.zip)
+- B6.1 恢复包（记录路径 `../build/stage-backups/b61.zip`） · B6.2 恢复包（记录路径 `../build/stage-backups/b62.zip`）
 
 ## B6.2 补充 · 烘焙美术和扩展关音乐
 
-- [Pillow 脚本](../tools/art/b62-bakery-art.py) 复用炉灶底座绘制金属烘烤台，并重画烤番茄、D07、D08；保持原路径、原状态和菜谱。旧图存于 [恢复素材](../build/stage-backups/b62-polish-originals/)。
+- [Pillow 脚本](../tools/art/b62-bakery-art.py) 复用炉灶底座绘制金属烘烤台，并重画烤番茄、D07、D08；保持原路径、原状态和菜谱。旧图存于 恢复素材（记录路径 `../build/stage-backups/b62-polish-originals/`）。
 - [音频路由](../src/presentation/audio/AudioManager.cpp) 按内部 ID 配置。04、05 共用一份正式 WAV；03 只预留映射及资源。现有三首 BGM、音效和 XAudio2 生命周期保留。
-- [补充版恢复包](../build/stage-backups/b62-polish.zip)，继承 [B6.2 原恢复包](../build/stage-backups/b62.zip)。
+- 补充版恢复包（记录路径 `../build/stage-backups/b62-polish.zip`），继承 B6.2 原恢复包（记录路径 `../build/stage-backups/b62.zip`）。
 
 ## B6.2 补充 · 选关收边与 D06 烘蛋
 
@@ -155,7 +155,7 @@
 
 ## B7 · 开发检查点
 
-- B6.3 修改前已保存完整源码和独立运行文件，EXE SHA-256 与 B6.3 合并版相同：[恢复点](../build/stage-backups/B63-stable/)。
+- B6.3 修改前已保存完整源码和独立运行文件，EXE SHA-256 与 B6.3 合并版相同：恢复点（记录路径 `../build/stage-backups/B63-stable/`）。
 - 核心完成：模拟时钟、固定种子、锁定目标和等待取消；正式关卡及音频表按稳定 ID 配置。
 - 地图及界面完成：独立 04、A/B/C 预检、实际几何/视觉同步、队列修订号、五卡选关。构建和窗口实测另见测试报告。
 - B7 最终验收：Debug 全目标、CTest 10/10，真实窗口单双人交单及动态状态复验通过。保留独立运行版和源码，继续 B8。
@@ -166,7 +166,7 @@
 - 保存载入：五个独立 XML 槽位，版本、字段、未知类型检查，临时写入后替换；参数合法但布局未完成时保留草稿。
 - 真实试玩接线：编辑器通过校验后传入只读地图副本，复用正式场景、地图碰撞、控制器、订单、计分和星级；从暂停或结算返回原编辑场景。结果以测试报告实测为准。
 - B8 最终验收：Debug 和 CTest 11/11；真实按钮与键盘路径、存档重读、真实单/双人烹饪、烘焙、打包、重开与回编辑通过。存档与结果见 [测试报告](TEST_REPORT.md)。
-- 稳定恢复：[B7](../build/stage-backups/B7-stable/) · [B8](../build/stage-backups/B8-stable/)。直接运行各目录 runtime/TakeItEasy.exe（同目录资源和 DLL 不可拆开）；重建时使用各自 source 与本机现有 external/cocos2d-x。未复制引擎或构建缓存。
+- 稳定恢复：B7（记录路径 `../build/stage-backups/B7-stable/`） · B8（记录路径 `../build/stage-backups/B8-stable/`）。直接运行各目录 runtime/TakeItEasy.exe（同目录资源和 DLL 不可拆开）；重建时使用各自 source 与本机现有 external/cocos2d-x。未复制引擎或构建缓存。
 
 ## B8.1 · 自定义配乐和第五关烘烤
 

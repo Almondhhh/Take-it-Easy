@@ -11,23 +11,23 @@
 
 | # | 结果 | 证据与范围 |
 | --- | --- | --- |
-| 1 | 通过 | 控制器新增测试同时拾取番茄、蘑菇、鸡蛋；[真实游戏背包图](acceptance/v21_v21_inventory.png)有三格。 |
+| 1 | 通过 | 控制器新增测试同时拾取番茄、蘑菇、鸡蛋；真实游戏背包图（记录路径 `acceptance/v21_v21_inventory.png`）有三格。 |
 | 2 | 通过 | 同 itemId 第四件叠入已有格，图中番茄显示数量 2；单元测试核对。 |
 | 3 | 通过 | 单元测试将生、切好、熟蘑菇放入三个不同格；itemId 不同。 |
 | 4 | 通过 | 单元测试四件番茄分布为 3+1。 |
 | 5 | 通过 | 单元测试满格拾取失败，原有数量不变。 |
-| 6 | 通过 | 实际按方向键前[手持番茄](acceptance/v21_input_before_switch.png)、右键后[空手](acceptance/v21_input_after_switch.png)、左键后[恢复](acceptance/v21_input_switch_back.png)。 |
+| 6 | 通过 | 实际按方向键前手持番茄（记录路径 `acceptance/v21_input_before_switch.png`）、右键后空手（记录路径 `acceptance/v21_input_after_switch.png`）、左键后恢复（记录路径 `acceptance/v21_input_switch_back.png`）。 |
 | 7 | 通过 | 控制器测试确认放入切菜板/炉灶只消耗当前格一件。 |
 | 8 | 通过 | 控制器测试确认切配后 `CHOPPED_MUSHROOM`，加热后 `COOKED_MUSHROOM`，烧焦后 `BURNT_EGG`。 |
 | 9 | 通过 | 加工完成后主动 E 取回，快照内进入正确格子。 |
 | 10 | 通过 | 满格取回被拒绝，工位仍保留 `CHOPPED_TOMATO`；腾格后可取回。 |
-| 11 | 通过 | [切配进度条](acceptance/v21_v21_progress.png)、[加热进度条](acceptance/v21_v21_heat.png)、[烧焦风险条](acceptance/v21_v21_risk.png)均从真实控制器快照绘制。 |
-| 12 | 通过 | [蒸汽](acceptance/v21_v21_progress.png)、[炉火](acceptance/v21_v21_heat.png)、[完成闪光](acceptance/v21_v21_ready.png)、[烧焦烟雾](acceptance/v21_v21_burn.png)来自 Slopbot 帧图。暂停时 Scene 不更新动画和控制器。 |
+| 11 | 通过 | 切配进度条（记录路径 `acceptance/v21_v21_progress.png`）、加热进度条（记录路径 `acceptance/v21_v21_heat.png`）、烧焦风险条（记录路径 `acceptance/v21_v21_risk.png`）均从真实控制器快照绘制。 |
+| 12 | 通过 | 蒸汽（记录路径 `acceptance/v21_v21_progress.png`）、炉火（记录路径 `acceptance/v21_v21_heat.png`）、完成闪光（记录路径 `acceptance/v21_v21_ready.png`）、烧焦烟雾（记录路径 `acceptance/v21_v21_burn.png`）来自 Slopbot 帧图。暂停时 Scene 不更新动画和控制器。 |
 | 13 | 通过 | 控制器测试完整制作并交付 D01 和 D05，各记一次订单及对应分数；尚未用人工操作完整跑通两菜。 |
-| 14 | 通过 | 速度常量 138=115×1.2；第二关实际持续按 W 后[停在岛台下方](acceptance/v21_island_after.png)，原有碰撞仍生效。 |
-| 15 | 部分通过 | [第一关](acceptance/v21_level1.png)、[第二关](acceptance/v21_level2.png)均在 Release 真实窗口启动和渲染；两关完整人工通关尚未做。 |
+| 14 | 通过 | 速度常量 138=115×1.2；第二关实际持续按 W 后停在岛台下方（记录路径 `acceptance/v21_island_after.png`），原有碰撞仍生效。 |
+| 15 | 部分通过 | 第一关（记录路径 `acceptance/v21_level1.png`）、第二关（记录路径 `acceptance/v21_level2.png`）均在 Release 真实窗口启动和渲染；两关完整人工通关尚未做。 |
 
-[切配完成状态的悬浮中文名](acceptance/v21_hover_state.png)由真实加工快照生成。额外测试确认满背包时 F 不生成并丢失成品，R 不丢失餐盘食材，清空一格后 R 可取回。
+切配完成状态的悬浮中文名（记录路径 `acceptance/v21_hover_state.png`）由真实加工快照生成。额外测试确认满背包时 F 不生成并丢失成品，R 不丢失餐盘食材，清空一格后 R 可取回。
 
 ## 构建与未解决问题
 
